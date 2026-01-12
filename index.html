@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Metrônomo Timer</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="fxGrid" aria-hidden="true"></div>
+  <div class="fxScanlines" aria-hidden="true"></div>
+  <div id="fxFlash" class="fxFlash" aria-hidden="true"></div>
+
+  <div class="app">
+   
+      
+   
+
+    <main class="main">
+      <section class="workspace">
+
+        <!-- BLOCO ÚNICO: Timer + BPM (centralizados e grandes) + seletores logo abaixo -->
+        <div class="card tempoCard" aria-label="Timer e BPM">
+          <div class="tempoHeader">
+           <div class="status" id="statusPill">Parado</div>
+<div id="timerNote" class="note">O timer começa junto com o metrônomo.</div>
+          </div>
+
+          <div class="tempoCenter" aria-label="Mostradores">
+            <div class="tempoDisplay">
+              <div class="labelTiny">TIMER</div>
+              <input id="timerInput" class="megaValueInput megaTimeInput" type="text" inputmode="numeric" autocomplete="yes" spellcheck="false" value="05:00" aria-label="Timer (MM:SS)" />
+
+            </div>
+
+            <div class="tempoDivider" role="separator" aria-hidden="true"></div>
+
+            <div class="tempoDisplay">
+              <div class="labelTiny">BPM</div>
+              <input id="bpm" class="megaValueInput" type="number" min="20" max="300" step="1" value="120" aria-label="BPM" />
+
+            </div>
+			
+          </div>
+
+          <div class="tempoSelectors" aria-label="Seletores">
+            			    <div class="Row">
+            <div class="selectorCol" aria-label="Seletor do timer">
+              <div class="selectorTitle">Duração do timer:</div>
+              <div class="timeInputs" title="Duração (min:seg)">
+                <input id="durationMin" class="timeInput" type="number" min="0" max="60" value="0" />
+                <span class="colon">:</span>
+                <input id="durationSec" class="timeInput" type="number" min="0" max="59" value="0" />
+              
+
+                
+                <label class="switch" title="Ativar/desativar timer">
+                  <input id="timerEnabled" type="checkbox" checked />
+                  <span class="switchTrack" aria-hidden="true"></span>
+                </label>
+				<div id="timerStatus" class="toggleStatus" title="Status do timer">Timer ligado</div>
+ </div>
+
+              <div class="rowBtns" aria-label="Atalhos do timer">
+                <div class="timerPresets" role="group" aria-label="Ajuste rápido do timer">
+                  <button id="timerPreset3" class="btn soft" title="Ajustar timer para 3 minutos">3 min</button>
+                  <button id="timerPreset5" class="btn soft" title="Ajustar timer para 5 minutos">5 min</button>
+                  <button id="timerPreset10" class="btn soft" title="Ajustar timer para 10 minutos">10 min</button>
+                  <button id="timerPreset20" class="btn soft" title="Ajustar timer para 20 minutos">20 min</button>
+                </div>
+              </div>
+            </div></div>
+
+            <div class="tempoDivider" role="separator" aria-hidden="true"></div>
+
+            <div class="selectorCol" aria-label="Seletor do BPM">
+              <div class="selectorTitle">BPM</div>
+              <input id="bpmRange" class="bpmRangeHero" type="range" min="20" max="300" step="1" value="120" />
+            <div class="rowBtns">
+              <button id="tap" class="btn soft" title="Toque no tempo para estimar o BPM">Tap tempo</button>
+            </div> 
+            </div>
+          </div>
+
+          <div class="tempoTransport" aria-label="Controles">
+            <button id="startStop" title="Clque ou pressione a tecla espaço." class="btn cta">INICIAR</button>
+
+          </div>
+
+        </div>
+
+        <!-- Configurações (colapsável) -->
+        <details class="advanced" id="advanced">
+          <summary><center>Configurações</center></summary>
+
+          <div class="pomodoroBlock" aria-label="Timer e intervalos">
+            <div class="togglesRow">
+			<div class="toggleGroup">
+                <div id="intervalStatus" class="toggleStatus">Intervalo desligado</div>
+                <label class="switch" title="Ativar/desativar intervalo (pausa entre ciclos)">
+                  <input id="intervalEnabled" type="checkbox" />
+                  <span class="switchTrack" aria-hidden="true"></span>
+                </label>
+            </div>
+           
+
+            <div class="Row">
+			<label class="field">
+              <div class="miniField">
+                <div class="miniLabel">Duração do intervalo:</div>
+                <div class="timeInputs compact" title="Intervalo (min:seg)">
+                  <input id="breakMin" class="timeInput" type="number" min="0" max="60" value="1" />
+                  <span class="colon">:</span>
+                  <input id="breakSec" class="timeInput" type="number" min="0" max="59" value="0" />
+				  <div class="miniLabel">Ciclos: </div>
+                <input id="cycles" class="numInput" type="number" min="1" max="99" value="1" />
+                </div>
+              </div>
+ </label>
+           
+            </div>
+          </div>
+ </div>
+         
+
+          <!-- Célula rítmica (agora dentro das configurações) -->
+       <div class="pomodoroBlock">
+
+            <div class="advancedGrid">
+			  <label class="field">
+              <span>Compasso</span>
+              <div class="row">
+                <input id="tsNum" type="number" min="1" max="32" value="4" />
+                <span class="sep">/</span>
+                <select id="tsDen" >
+                  <option value="4" selected>4</option>
+                  <option value="2">2</option>
+                  <option value="8">8</option>
+                  <option value="16">16</option>
+                </select>
+              </div>
+            </label>
+
+            <label class="field">
+              <span>Resolução</span>
+              <select id="resolution">
+                <option value="1">Semínima (1 por tempo)</option>
+                <option value="2" selected>Colcheia (2 por tempo)</option>
+                <option value="3">Tercina (3 por tempo)</option>
+                <option value="4">Semicolcheia (4 por tempo)</option>
+                <option value="6">Sextina (6 por tempo)</option>
+              </select>
+            </label>
+              <label class="field">
+                <div class="legend" aria-label="Legenda">
+                  <span class="chip strong">F: Forte</span>
+                  <span class="chip weak">f: Fraco</span>
+                  <span class="chip rest">-: Pausa</span>
+                </div>
+				</label>
+				<label class="field">
+                            <div class="note">Padrão: <span id="patternText">—</span></div>
+			  <div class="note" id="meterMeta">4/4 • 2 subdivisões </div>
+			  </label>
+            </div>
+
+            <div class="patternWrap">
+              <div id="patternGrid" class="patternGrid" aria-label="Editor de célula rítmica"></div>
+            </div>
+
+
+          </div>
+<div class="pomodoroBlock" aria-label="Timer e intervalos">
+          <div class="advancedGrid">
+		  <label class="field">
+              <span>Tema</span>
+              <select id="theme">
+                <option value="cyber" selected>Neon Grid (Arcade)</option>
+                <option value="apple">Holo Day (Light)</option>
+                <option value="mono">Blackout Minimal</option>
+                <option value="mono-cyan">Blackout Cyan</option>
+                <option value="mono-magenta">Blackout Magenta</option>
+                <option value="mono-lime">Blackout Lime</option>
+                <option value="warm">Amber Studio</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Som</span>
+              <select id="sound">
+                <option value="classic" selected>Clássico</option>
+                <option value="wood">Wood (grave)</option>
+                <option value="click">Click (curto)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Volume</span>
+              <div class="knobRow">
+                <div id="volumeKnob" class="knob" role="slider" tabindex="0"
+                     aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+                  <div class="knobNeedle" aria-hidden="true"></div>
+                </div>
+                <div class="knobReadout">
+                  <div class="knobTitle">Volume</div>
+                  <div id="volumeLabel" class="knobValue">70%</div>
+                </div>
+
+                <!-- mantém um input range “real” para compatibilidade com o áudio/estado -->
+                <input id="volume" class="hiddenRange" type="range" min="0" max="1" step="0.01" value="0.7" />
+              </div>
+            </label>
+          </div>
+   </div>
+        </details>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>
