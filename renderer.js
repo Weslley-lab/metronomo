@@ -60,6 +60,13 @@ const el = {
   volumeKnob: document.getElementById('volumeKnob'),
   volumeLabel: document.getElementById('volumeLabel'),
 
+  // volume do som de transição (knob + hidden range)
+  transitionVolume: document.getElementById('transitionVolume'),
+  transitionVolumeKnob: document.getElementById('transitionVolumeKnob'),
+  transitionVolumeLabel: document.getElementById('transitionVolumeLabel'),
+  transitionSound: document.getElementById('transitionSound'),
+  transitionTest: document.getElementById('transitionTest'),
+
   tsNum: document.getElementById('tsNum'),
   tsDen: document.getElementById('tsDen'),
   resolution: document.getElementById('resolution'),
@@ -317,14 +324,21 @@ function updateToggleStatuses() {
 // ---------- Audio scheduler (WebAudio) ----------
 let audioCtx = null;
 let masterGain = null;
+let metronomeGain = null;
+let transitionGain = null;
 let isRunning = false;
 
 let currentStep = 0;
 let nextNoteTime = 0;
 let schedulerTimer = null;
 
+let schedulerWorker = null;
+
+// Buffers reutilizáveis (evita GC/jitter em hosting web)
+let clickBuffer = null;
+
 const lookaheadMs = 25;
-const scheduleAheadTime = 0.12;
+let scheduleAheadTime = 0.25;
 
 // Pattern encoding:
 // 2 = forte, 1 = fraco, 0 = pausa
@@ -335,10 +349,37 @@ let beatUnit = 4;
 
 function ensureAudio() {
   if (audioCtx) return;
-  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+
+  // Estrutura de volume profissional:
+  // - metronomeGain: volume do clique do metrônomo
+  // - transitionGain: volume dos sons de transição/fim
+  // - masterGain: "bus" final (mantido em 1.0 para preservar headroom)
   masterGain = audioCtx.createGain();
-  masterGain.gain.value = Number(el.volume.value);
+  metronomeGain = audioCtx.createGain();
+  transitionGain = audioCtx.createGain();
+
+  masterGain.gain.value = 1;
+  metronomeGain.gain.value = Number(el.volume?.value ?? 0.7);
+  transitionGain.gain.value = Number(el.transitionVolume?.value ?? 0.8);
+
+  metronomeGain.connect(masterGain);
+  transitionGain.connect(masterGain);
   masterGain.connect(audioCtx.destination);
+
+  // Pré-gera um "click" (noise burst) para reutilizar em cada batida.
+  // Isso reduz travadinhas e falhas de timing no GitHub Pages.
+  if (!clickBuffer) {
+    const bufferSize = 256;
+    clickBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = clickBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      // envelope interno: impacto mais forte no começo e rápido decaimento
+      const env = 1 - (i / bufferSize);
+      data[i] = (Math.random() * 2 - 1) * env * 0.9;
+    }
+  }
+
 }
 
 
@@ -359,9 +400,87 @@ function updateKnobFromVolume() {
 function setVolumeValue(v) {
   const vv = clamp(Number(v) || 0, 0, 1);
   el.volume.value = String(vv);
-  if (audioCtx && masterGain) masterGain.gain.value = vv;
+  if (audioCtx && metronomeGain) metronomeGain.gain.value = vv;
   updateKnobFromVolume();
   persist();
+}
+
+function updateKnobFromTransitionVolume() {
+  const raw = Number(el.transitionVolume?.value);
+  const v = clamp(Number.isFinite(raw) ? raw : 0.8, 0, 1);
+  const angle = -135 + (v * 270);
+  const fill = v * 270;
+  if (el.transitionVolumeKnob) {
+    el.transitionVolumeKnob.style.setProperty('--fill', `${fill}deg`);
+    el.transitionVolumeKnob.style.setProperty('--angle', `${angle}deg`);
+    el.transitionVolumeKnob.style.setProperty('--pct', String(v));
+    el.transitionVolumeKnob.setAttribute('aria-valuenow', String(Math.round(v * 100)));
+  }
+  if (el.transitionVolumeLabel) el.transitionVolumeLabel.textContent = `${Math.round(v * 100)}%`;
+}
+
+function setTransitionVolumeValue(v) {
+  const vv = clamp(Number(v) || 0, 0, 1);
+  if (el.transitionVolume) el.transitionVolume.value = String(vv);
+  if (audioCtx && transitionGain) transitionGain.gain.value = vv;
+  updateKnobFromTransitionVolume();
+  persist();
+}
+
+function initTransitionVolumeKnob() {
+  if (!el.transitionVolume) return;
+
+  updateKnobFromTransitionVolume();
+
+  el.transitionVolume.addEventListener('input', () => {
+    setTransitionVolumeValue(el.transitionVolume.value);
+  });
+
+  if (!el.transitionVolumeKnob) return;
+
+  let dragging = false;
+
+  const setFromPointer = (e) => {
+    const rect = el.transitionVolumeKnob.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+
+    let deg = (Math.atan2(dy, dx) * 180 / Math.PI) + 90;
+    if (deg > 180) deg -= 360;
+    if (deg < -180) deg += 360;
+    const clamped = clamp(deg, -135, 135);
+    const value = (clamped + 135) / 270;
+
+    setTransitionVolumeValue(value);
+  };
+
+  el.transitionVolumeKnob.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    el.transitionVolumeKnob.setPointerCapture?.(e.pointerId);
+    setFromPointer(e);
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    setFromPointer(e);
+  });
+  window.addEventListener('pointerup', () => { dragging = false; });
+
+  // Acessibilidade: setas no teclado
+  el.transitionVolumeKnob.addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 0.05 : 0.02;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      setTransitionVolumeValue(Number(el.transitionVolume.value) - step);
+    }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setTransitionVolumeValue(Number(el.transitionVolume.value) + step);
+    }
+  });
 }
 
 function initVolumeKnob() {
@@ -459,31 +578,35 @@ function stepIntervalSec() {
 function clickSound(kind, time) {
   // kind: 2 forte, 1 fraco
   const sound = el.sound.value;
-  const vol = Number(el.volume.value);
 
   if (!audioCtx || !masterGain) return;
 
   if (sound === 'click') {
-    // Transiente curto (noise burst)
-    const bufferSize = 256;
-    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * (i / bufferSize) * 0.9;
+    // Transiente curto (noise burst) - reutiliza buffer pré-gerado para máxima estabilidade
+    if (!clickBuffer) {
+      // fallback de segurança (deveria ser criado em ensureAudio)
+      const bufferSize = 256;
+      clickBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = clickBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        const env = 1 - (i / bufferSize);
+        data[i] = (Math.random() * 2 - 1) * env * 0.9;
+      }
     }
+
     const src = audioCtx.createBufferSource();
-    src.buffer = buffer;
+    src.buffer = clickBuffer;
 
     const gain = audioCtx.createGain();
     const base = kind === 2 ? 1.0 : 0.65;
-    const g = vol * base;
+    const g = base;
 
     gain.gain.setValueAtTime(0.0001, time);
     gain.gain.exponentialRampToValueAtTime(g, time + 0.002);
     gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.03);
 
     src.connect(gain);
-    gain.connect(masterGain);
+    gain.connect(metronomeGain || masterGain);
     src.start(time);
     src.stop(time + 0.05);
     return;
@@ -502,17 +625,585 @@ function clickSound(kind, time) {
   osc.frequency.setValueAtTime(freq, time);
 
   const base = strong ? 1.0 : 0.6;
-  const g = vol * base;
+  const g = base;
 
   gain.gain.setValueAtTime(0.0001, time);
   gain.gain.exponentialRampToValueAtTime(g, time + 0.004);
   gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.05);
 
   osc.connect(gain);
-  gain.connect(masterGain);
+  gain.connect(metronomeGain || masterGain);
 
   osc.start(time);
   osc.stop(time + 0.06);
+}
+
+// ---------- Transitions (fim de timer / troca de fases) ----------
+function playBeep({
+  t,
+  f0,
+  f1,
+  dur = 0.16,
+  type = 'square',
+  amp = 1.0
+}) {
+  try {
+    ensureAudio();
+    audioCtx.resume?.();
+    if (!audioCtx || !transitionGain) return;
+
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(f0, t);
+    if (Number.isFinite(f1) && f1 !== f0) {
+      osc.frequency.linearRampToValueAtTime(f1, t + dur);
+    }
+
+    // Envelope curto, com ataque rápido e release suave
+    // Volume final é controlado por transitionGain (UI). Aqui usamos apenas um fator relativo.
+    const base = clamp(Number(amp) || 0, 0, 1.2);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, base), t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+    osc.connect(g);
+    g.connect(transitionGain);
+
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  } catch {
+    // ignore
+  }
+}
+
+
+function getTransitionStyle() {
+  return (el.transitionSound?.value || 'sweep').toString();
+}
+
+function playNoiseTick(atTime, amp = 1.0) {
+  try {
+    ensureAudio();
+    audioCtx.resume?.();
+    if (!audioCtx || !transitionGain) return;
+
+    const t = atTime;
+    const bufferSize = 512;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.9;
+
+    const src = audioCtx.createBufferSource();
+    src.buffer = buffer;
+
+    const g = audioCtx.createGain();
+    const base = clamp(Number(amp) || 0, 0, 1.2);
+
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, base), t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+
+    src.connect(g);
+    g.connect(transitionGain);
+
+    src.start(t);
+    src.stop(t + 0.06);
+  } catch {
+    // ignore
+  }
+}
+
+function playBell(atTime, baseFreq = 880, amp = 1.0) {
+  // Sino leve: 2 parciais (f e 2.01f) com decay maior
+  try {
+    ensureAudio();
+    audioCtx.resume?.();
+    if (!audioCtx || !transitionGain) return;
+
+    const t = atTime;
+    const g = audioCtx.createGain();
+    const base = clamp(Number(amp) || 0, 0, 1.2);
+
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.00025, base), t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+
+    const o1 = audioCtx.createOscillator();
+    const o2 = audioCtx.createOscillator();
+    o1.type = 'sine';
+    o2.type = 'sine';
+    o1.frequency.setValueAtTime(baseFreq, t);
+    o2.frequency.setValueAtTime(baseFreq * 2.01, t);
+
+    o1.connect(g);
+    o2.connect(g);
+    g.connect(transitionGain);
+
+    o1.start(t);
+    o2.start(t);
+    o1.stop(t + 0.38);
+    o2.stop(t + 0.38);
+  } catch {
+    // ignore
+  }
+}
+
+
+// ------------------------------------------------------------
+// Transição (Realista): pequenos FX para timbres mais naturais
+// ------------------------------------------------------------
+function connectTransitionFX(srcNode, wet = 0.18) {
+  // Mix seco + um "mini reverb" via delay com feedback e lowpass.
+  // (Leve o suficiente para não embolar, mas dá sensação de espaço.)
+  try {
+    if (!audioCtx || !transitionGain || !srcNode) return;
+
+    // Dry
+    srcNode.connect(transitionGain);
+
+    // Wet
+    const w = clamp(Number(wet) || 0, 0, 0.6);
+    if (w <= 0.0001) return;
+
+    const delay = audioCtx.createDelay(0.25);
+    delay.delayTime.setValueAtTime(0.045, audioCtx.currentTime);
+
+    const fb = audioCtx.createGain();
+    fb.gain.setValueAtTime(0.22, audioCtx.currentTime);
+
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(3200, audioCtx.currentTime);
+    lp.Q.setValueAtTime(0.5, audioCtx.currentTime);
+
+    const wetGain = audioCtx.createGain();
+    wetGain.gain.setValueAtTime(w, audioCtx.currentTime);
+
+    srcNode.connect(delay);
+    delay.connect(lp);
+    lp.connect(wetGain);
+    wetGain.connect(transitionGain);
+
+    // feedback loop
+    lp.connect(fb);
+    fb.connect(delay);
+  } catch {
+    // ignore
+  }
+}
+
+function playBellReal(atTime, baseFreq = 988, amp = 1.0) {
+  // Bell mais realista (parciais inarmônicas + decay longo + "hit" de ruído)
+  try {
+    ensureAudio();
+    audioCtx.resume?.();
+    if (!audioCtx || !transitionGain) return;
+
+    const t = atTime;
+    const base = clamp(Number(amp) || 0, 0, 1.25);
+
+    const out = audioCtx.createGain();
+    out.gain.setValueAtTime(0.0001, t);
+    out.gain.exponentialRampToValueAtTime(Math.max(0.00025, base), t + 0.006);
+    out.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
+
+    const partials = [
+      { r: 1.00, g: 1.00 },
+      { r: 2.03, g: 0.35 },
+      { r: 2.74, g: 0.22 },
+      { r: 5.40, g: 0.12 },
+    ];
+
+    partials.forEach((p) => {
+      const o = audioCtx.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(baseFreq * p.r, t);
+      o.detune.setValueAtTime((Math.random() * 10 - 5), t);
+
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(p.g, t);
+
+      o.connect(g);
+      g.connect(out);
+
+      o.start(t);
+      o.stop(t + 1.25);
+    });
+
+    // "hit" de ruído bem curto
+    const nSize = 256;
+    const nBuf = audioCtx.createBuffer(1, nSize, audioCtx.sampleRate);
+    const nData = nBuf.getChannelData(0);
+    for (let i = 0; i < nSize; i++) nData[i] = (Math.random() * 2 - 1) * (1 - i / nSize) * 0.7;
+
+    const nSrc = audioCtx.createBufferSource();
+    nSrc.buffer = nBuf;
+
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.setValueAtTime(550, t);
+
+    const ng = audioCtx.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(base * 0.35, t + 0.003);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+
+    nSrc.connect(hp);
+    hp.connect(ng);
+    ng.connect(out);
+
+    connectTransitionFX(out, 0.22);
+
+    nSrc.start(t);
+    nSrc.stop(t + 0.05);
+  } catch {
+    // ignore
+  }
+}
+
+function playAlarmReal(atTime, amp = 1.0) {
+  // Despertador mais natural (2 tons alternando + leve vibrato)
+  try {
+    ensureAudio();
+    audioCtx.resume?.();
+    if (!audioCtx || !transitionGain) return;
+
+    const t0 = atTime;
+    const a = clamp(Number(amp) || 0, 0, 1.25);
+
+    const mk = (t, f) => {
+      const osc = audioCtx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, t);
+
+      // vibrato leve
+      const lfo = audioCtx.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(6.5, t);
+
+      const lfoGain = audioCtx.createGain();
+      lfoGain.gain.setValueAtTime(12, t); // cents-ish
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.detune);
+
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.00025, a), t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+
+      osc.connect(g);
+
+      connectTransitionFX(g, 0.12);
+
+      lfo.start(t);
+      osc.start(t);
+      osc.stop(t + 0.20);
+      lfo.stop(t + 0.20);
+    };
+
+    mk(t0 + 0.00, 880);
+    mk(t0 + 0.22, 660);
+    mk(t0 + 0.44, 880);
+    mk(t0 + 0.66, 660);
+  } catch {
+    // ignore
+  }
+}
+
+function playElevatorReal(atTime, amp = 1.0) {
+  // Ding de elevador realista (2 sinos curtos e musicais)
+  playBellReal(atTime + 0.00, 988, amp);
+  playBellReal(atTime + 0.18, 1319, amp);
+}
+
+function playKitchenTimerReal(atTime, amp = 1.0) {
+  // "Timer de cozinha": 3 dings mais longos
+  playBellReal(atTime + 0.00, 880, amp);
+  playBellReal(atTime + 0.32, 880, amp);
+  playBellReal(atTime + 0.64, 880, amp);
+}
+
+function playOfficeChimeReal(atTime, amp = 1.0) {
+  // Chime suave (tipo notificação / elevador corporativo)
+  playBellReal(atTime + 0.00, 784, amp);
+  playBellReal(atTime + 0.22, 988, amp);
+  playBellReal(atTime + 0.48, 1175, amp);
+}
+function playWoodBlock(atTime, freq = 700, amp = 1.0) {
+  // Ataque curto + filtragem para "timbre" de bloco
+  try {
+    ensureAudio();
+    audioCtx.resume?.();
+    if (!audioCtx || !transitionGain) return;
+
+    const t = atTime;
+
+    const osc = audioCtx.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, t);
+
+    const bp = audioCtx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(freq, t);
+    bp.Q.setValueAtTime(18, t);
+
+    const g = audioCtx.createGain();
+    const base = clamp(Number(amp) || 0, 0, 1.2);
+
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, base), t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+
+    osc.connect(bp);
+    bp.connect(g);
+    g.connect(transitionGain);
+
+    osc.start(t);
+    osc.stop(t + 0.11);
+  } catch {
+    // ignore
+  }
+}
+
+function playPhaseTransitionSound(kind = 'generic', atTime = null) {
+  // Sons de transição (diferentes do metrônomo) tocados:
+  // - na troca Work <-> Break
+  // - opcionalmente também ao final do timer (usa o mesmo estilo)
+  // O usuário escolhe o estilo em "Transição".
+  ensureAudio();
+  const t = (atTime ?? (audioCtx?.currentTime ?? 0) + 0.01);
+  const style = getTransitionStyle();
+
+  // ✅ Transições usam o MESMO som do "fim" (igual em Work→Break e Break→Work)
+  // Isso garante que o som seja idêntico ao som final do ciclo/timer.
+  if (kind === 'workToBreak' || kind === 'breakToWork') {
+    playTimerDoneSound(t);
+    return;
+  }
+
+
+  const dir = (kind === 'workToBreak') ? 'down' : (kind === 'breakToWork') ? 'up' : 'neutral';
+
+  // Helpers de pequenos padrões de beeps
+  const triadAsc = (t0, base = 784, amp = 0.88) => {
+    playBeep({ t: t0 + 0.00, f0: base,      f1: base,      dur: 0.11, type: 'sine', amp });
+    playBeep({ t: t0 + 0.13, f0: base*1.25, f1: base*1.25, dur: 0.11, type: 'sine', amp });
+    playBeep({ t: t0 + 0.26, f0: base*1.50, f1: base*1.50, dur: 0.13, type: 'sine', amp: amp + 0.05 });
+  };
+
+  const triadDesc = (t0, base = 784, amp = 0.88) => {
+    playBeep({ t: t0 + 0.00, f0: base*1.50, f1: base*1.50, dur: 0.12, type: 'sine', amp });
+    playBeep({ t: t0 + 0.14, f0: base*1.25, f1: base*1.25, dur: 0.11, type: 'sine', amp });
+    playBeep({ t: t0 + 0.26, f0: base,      f1: base,      dur: 0.12, type: 'sine', amp: amp - 0.02 });
+  };
+
+  const doubleBeep = (t0, f = 920, amp = 0.92) => {
+    playBeep({ t: t0 + 0.00, f0: f, f1: f, dur: 0.11, type: 'square', amp });
+    playBeep({ t: t0 + 0.14, f0: f*0.78, f1: f*0.78, dur: 0.11, type: 'square', amp: amp - 0.03 });
+  };
+
+  const alarmClock = (t0, amp = 0.95) => {
+    // "Despertador" — série rápida de beeps quadrados
+    const fA = 1350, fB = 980;
+    const gap = 0.11;
+    for (let i = 0; i < 6; i++) {
+      const f = (i % 2 === 0) ? fA : fB;
+      playBeep({ t: t0 + i*gap, f0: f, f1: f, dur: 0.08, type: 'square', amp });
+    }
+  };
+
+  const elevatorDing = (t0, amp = 0.92) => {
+    // "Elevador" — chime curto em duas notas (bell)
+    playBell(t0 + 0.00, 988, amp);
+    playBell(t0 + 0.16, 1319, amp);
+  };
+
+  const buzzer = (t0, amp = 0.95) => {
+    // buzz mais grave e "industrial"
+    playBeep({ t: t0, f0: 170, f1: 170, dur: 0.28, type: 'sawtooth', amp });
+  };
+
+  const retroGame = (t0, amp = 0.92) => {
+    // 3 beeps curtinhos em escada
+    playBeep({ t: t0 + 0.00, f0: 880, f1: 880, dur: 0.07, type: 'square', amp });
+    playBeep({ t: t0 + 0.09, f0: 1046, f1: 1046, dur: 0.07, type: 'square', amp });
+    playBeep({ t: t0 + 0.18, f0: 1319, f1: 1319, dur: 0.08, type: 'square', amp: amp + 0.02 });
+  };
+
+  // Execução por estilo
+  switch (style) {
+    case 'sweep': {
+      // sweep direcional (clássico)
+      if (dir === 'down') return playBeep({ t, f0: 1100, f1: 650, dur: 0.18, type: 'square', amp: 0.95 });
+      if (dir === 'up') return playBeep({ t, f0: 650, f1: 1100, dur: 0.18, type: 'square', amp: 0.95 });
+      return playBeep({ t, f0: 980, f1: 980, dur: 0.15, type: 'square', amp: 0.9 });
+    }
+
+    case 'double': {
+      if (dir === 'down') return doubleBeep(t, 940, 0.92);
+      if (dir === 'up') return doubleBeep(t, 1040, 0.92);
+      return doubleBeep(t, 980, 0.92);
+    }
+
+    case 'bell': {
+      // sino simples (leve diferença por direção)
+      if (dir === 'down') return playBell(t, 880, 0.95);
+      if (dir === 'up') return playBell(t, 1046, 0.95);
+      return playBell(t, 988, 0.95);
+    }
+
+    case 'wood': {
+      if (dir === 'down') return playWoodBlock(t, 620, 0.95);
+      if (dir === 'up') return playWoodBlock(t, 820, 0.95);
+      return playWoodBlock(t, 720, 0.95);
+    }
+
+    case 'tick': {
+      // ruído curtinho
+      return playNoiseTick(t, 0.95);
+    }
+
+    case 'triad': {
+      // agora também funciona nas transições (asc/desc)
+      if (dir === 'down') return triadDesc(t, 784, 0.86);
+      if (dir === 'up') return triadAsc(t, 784, 0.86);
+      return triadAsc(t, 784, 0.86);
+    }
+
+    case 'alarm': {
+      return alarmClock(t, 0.95);
+    }
+
+    case 'elevator': {
+      return elevatorDing(t, 0.92);
+    }
+
+    case 'buzzer': {
+      return buzzer(t, 0.95);
+    }
+
+    case 'retro': {
+      return retroGame(t, 0.92);
+    }
+
+    default: {
+      // fallback seguro
+      return playBeep({ t, f0: 780, f1: 1180, dur: 0.16, type: 'triangle', amp: 0.95 });
+    }
+  }
+}
+
+function playTimerDoneSound(atTime = null) {
+  // Som ao finalizar o timer (ou o último ciclo)
+  // Mantém bem claro e diferente do metrônomo.
+  ensureAudio();
+  const t0 = (atTime ?? (audioCtx?.currentTime ?? 0) + 0.01);
+  const style = getTransitionStyle();
+
+  // --- Presets REALISTAS (sintetizados) ---
+  if (style === 'alarm_real') {
+    playAlarmReal(t0, 1.0);
+    return;
+  }
+
+  if (style === 'elevator_real') {
+    playElevatorReal(t0, 1.0);
+    return;
+  }
+
+  if (style === 'kitchen_real') {
+    playKitchenTimerReal(t0, 1.0);
+    return;
+  }
+
+  if (style === 'chime_real') {
+    playOfficeChimeReal(t0, 1.0);
+    return;
+  }
+
+
+
+  if (style === 'bell') {
+    // 3 sinos ascendentes
+    playBell(t0 + 0.00, 784, 0.95);
+    playBell(t0 + 0.18, 988, 0.95);
+    playBell(t0 + 0.36, 1175, 1.0);
+    return;
+  }
+
+  if (style === 'wood') {
+    playWoodBlock(t0 + 0.00, 560, 1.0);
+    playWoodBlock(t0 + 0.16, 680, 1.0);
+    playWoodBlock(t0 + 0.32, 820, 1.0);
+    return;
+  }
+
+  if (style === 'tick') {
+    playNoiseTick(t0 + 0.00, 1.0);
+    playNoiseTick(t0 + 0.13, 1.0);
+    playNoiseTick(t0 + 0.26, 1.0);
+    return;
+  }
+
+  if (style === 'triad') {
+    // triad final (curto e musical)
+    playBeep({ t: t0 + 0.00, f0: 784,  f1: 784,  dur: 0.14, type: 'sine', amp: 0.9 });
+    playBeep({ t: t0 + 0.16, f0: 988,  f1: 988,  dur: 0.14, type: 'sine', amp: 0.9 });
+    playBeep({ t: t0 + 0.32, f0: 1175, f1: 1175, dur: 0.16, type: 'sine', amp: 1.0 });
+    return;
+  }
+
+  if (style === 'double') {
+    // 2 duplas para "fim"
+    playBeep({ t: t0 + 0.00, f0: 950, f1: 950, dur: 0.11, type: 'square', amp: 1.0 });
+    playBeep({ t: t0 + 0.14, f0: 950, f1: 950, dur: 0.11, type: 'square', amp: 1.0 });
+    playBeep({ t: t0 + 0.34, f0: 1250, f1: 1250, dur: 0.12, type: 'square', amp: 1.05 });
+    playBeep({ t: t0 + 0.48, f0: 1250, f1: 1250, dur: 0.12, type: 'square', amp: 1.05 });
+    return;
+  }
+
+
+  if (style === 'alarm') {
+    // "despertador": sequência rápida e chamativa
+    const gap = 0.10;
+    const fA = 1500, fB = 1050;
+    for (let i = 0; i < 7; i++) {
+      const f = (i % 2 === 0) ? fA : fB;
+      playBeep({ t: t0 + i*gap, f0: f, f1: f, dur: 0.075, type: 'square', amp: 1.0 });
+    }
+    return;
+  }
+
+  if (style === 'elevator') {
+    // "elevador": ding em duas notas
+    playBell(t0 + 0.00, 988, 0.95);
+    playBell(t0 + 0.16, 1319, 0.95);
+    return;
+  }
+
+  if (style === 'buzzer') {
+    // buzz grave
+    playBeep({ t: t0 + 0.00, f0: 170, f1: 170, dur: 0.32, type: 'sawtooth', amp: 1.05 });
+    playBeep({ t: t0 + 0.36, f0: 170, f1: 170, dur: 0.32, type: 'sawtooth', amp: 1.05 });
+    return;
+  }
+
+  if (style === 'retro') {
+    // retro game: 4 beeps em escada
+    playBeep({ t: t0 + 0.00, f0: 880,  f1: 880,  dur: 0.08, type: 'square', amp: 0.95 });
+    playBeep({ t: t0 + 0.10, f0: 1046, f1: 1046, dur: 0.08, type: 'square', amp: 0.95 });
+    playBeep({ t: t0 + 0.20, f0: 1319, f1: 1319, dur: 0.09, type: 'square', amp: 0.98 });
+    playBeep({ t: t0 + 0.32, f0: 1567, f1: 1567, dur: 0.10, type: 'square', amp: 1.0 });
+    return;
+  }
+
+  // sweep (padrão): 3 bipes curtos ascendentes
+  playBeep({ t: t0 + 0.00, f0: 900,  f1: 1200, dur: 0.14, type: 'square', amp: 1.0 });
+  playBeep({ t: t0 + 0.16, f0: 1050, f1: 1400, dur: 0.14, type: 'square', amp: 1.0 });
+  playBeep({ t: t0 + 0.32, f0: 1200, f1: 1650, dur: 0.16, type: 'square', amp: 1.05 });
 }
 
 function scheduleStep(stepIndex, time) {
@@ -541,13 +1232,58 @@ function schedulerTick() {
 }
 
 function startScheduler() {
+  // Scheduler em Web Worker reduz jitter quando a thread principal está ocupada (UI, reflow, etc.)
+  // Fallback automático para setInterval quando Worker não estiver disponível.
+  stopScheduler();
+
+  if (window.Worker) {
+    const workerCode = `
+      let t = null;
+      self.onmessage = (e) => {
+        const msg = e.data || {};
+        if (msg.cmd === 'start') {
+          const interval = Number(msg.interval) || 25;
+          if (t) clearInterval(t);
+          t = setInterval(() => self.postMessage({ type: 'tick' }), interval);
+        }
+        if (msg.cmd === 'stop') {
+          if (t) clearInterval(t);
+          t = null;
+        }
+      };
+    `;
+    const blob = new Blob([workerCode], { type: 'application/javascript' });
+    const url = URL.createObjectURL(blob);
+    schedulerWorker = new Worker(url);
+    URL.revokeObjectURL(url);
+
+    schedulerWorker.onmessage = () => schedulerTick();
+    schedulerWorker.postMessage({ cmd: 'start', interval: lookaheadMs });
+    return;
+  }
+
+  // Fallback
   schedulerTimer = window.setInterval(schedulerTick, lookaheadMs);
 }
 
 function stopScheduler() {
+  if (schedulerWorker) {
+    try {
+      schedulerWorker.postMessage({ cmd: 'stop' });
+      schedulerWorker.terminate();
+    } catch (_) {}
+    schedulerWorker = null;
+  }
   if (schedulerTimer) window.clearInterval(schedulerTimer);
   schedulerTimer = null;
 }
+
+
+// Ajuste dinâmico: em background o browser pode throttlar timers;
+// aumentamos o "ahead" para evitar buracos no áudio.
+document.addEventListener('visibilitychange', () => {
+  scheduleAheadTime = document.hidden ? 0.5 : 0.25;
+});
 
 
 // ---------- Timer (com intervalos tipo Pomodoro) ----------
@@ -802,12 +1538,8 @@ function startTimerControllerIfNeeded() {
 
       
       clearPatternPlayhead();
-// pequeno aviso sonoro (curto e discreto)
-      try {
-        ensureAudio();
-        const t = audioCtx.currentTime + 0.01;
-        clickSound(1, t);
-      } catch {}
+      // som de transição (diferente do metrônomo)
+      playPhaseTransitionSound('workToBreak');
 
       setPhaseUI('break');
       triggerFlash('break');
@@ -838,12 +1570,8 @@ function startTimerControllerIfNeeded() {
       phaseEndEpochMs = Date.now() + workDurationMs;
       el.timerNote.textContent = `Ciclo ${nextCycle}/${cyclesTotal}: tocando`;
 
-      // aviso curto
-      try {
-        ensureAudio();
-        const t = audioCtx.currentTime + 0.01;
-        clickSound(2, t);
-      } catch {}
+      // som de transição (diferente do metrônomo)
+      playPhaseTransitionSound('breakToWork');
     }
   }, 150);
 
@@ -1035,13 +1763,8 @@ if (!fromTimer) triggerFlash('stop');
   el.timerInput.readOnly = false;
 
   if (fromTimer) {
-    // beep final
-    try {
-      ensureAudio();
-      const t = audioCtx.currentTime + 0.01;
-      clickSound(2, t);
-      clickSound(2, t + 0.12);
-    } catch {}
+    // som final (diferente do metrônomo)
+    playTimerDoneSound();
 
     if (reason === 'intervals') {
       el.timerNote.textContent = 'Ciclo concluído.';
@@ -1089,6 +1812,8 @@ function currentUIState() {
   return {
     bpm: clamp(Number(el.bpm.value) || 120, 20, 300),
     volume: clamp(Number(el.volume.value) || 0.7, 0, 1),
+    transitionVolume: clamp(Number(el.transitionVolume?.value) || 0.8, 0, 1),
+    transitionSound: (el.transitionSound?.value || 'sweep'),
     tsNum: clamp(Number(el.tsNum.value) || 4, 1, 32),
     tsDen: clamp(Number(el.tsDen.value) || 4, 1, 32),
     resolution: clamp(Number(el.resolution.value) || 2, 1, 16),
@@ -1115,6 +1840,12 @@ function applyUIState(s) {
     if (el.bpmRange) el.bpmRange.value = v;
   }
   if (typeof s.volume === 'number') el.volume.value = String(clamp(s.volume, 0, 1));
+  if (typeof s.transitionVolume === 'number' && el.transitionVolume) {
+    el.transitionVolume.value = String(clamp(s.transitionVolume, 0, 1));
+  }
+  if (typeof s.transitionSound === 'string' && el.transitionSound) {
+    el.transitionSound.value = s.transitionSound;
+  }
   if (typeof s.tsNum === 'number') el.tsNum.value = String(clamp(s.tsNum, 1, 32));
   if (typeof s.tsDen === 'number') el.tsDen.value = String(clamp(s.tsDen, 1, 32));
   if (typeof s.resolution === 'number') el.resolution.value = String(clamp(s.resolution, 1, 16));
@@ -1152,6 +1883,20 @@ function persist() {
   rebuildPatternFromSettings(true);
   // Volume (knob)
   initVolumeKnob();
+  // Volume do som de transição (knob)
+  initTransitionVolumeKnob();
+
+  // Som de transição (seletor)
+  el.transitionSound?.addEventListener('change', () => persist());
+  // Botão para testar o som de transição
+  el.transitionTest?.addEventListener('click', () => {
+    try {
+      ensureAudio();
+      const t = (audioCtx?.currentTime ?? 0) + 0.01;
+      playPhaseTransitionSound('generic', t);
+      playTimerDoneSound(t + 0.25);
+    } catch {}
+  });
 
   // FX cleanup (remove class after animation)
   fxEl.flash?.addEventListener('animationend', () => fxEl.flash.classList.remove('on'));

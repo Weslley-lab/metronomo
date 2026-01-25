@@ -208,6 +208,49 @@
                 <input id="volume" class="hiddenRange" type="range" min="0" max="1" step="0.01" value="0.7" />
               </div>
             </label>
+
+            <label class="field">
+              <span>Transição</span>
+              <div class="knobRow">
+                <div id="transitionVolumeKnob" class="knob" role="slider" tabindex="0"
+                     aria-label="Volume de transição" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
+                  <div class="knobNeedle" aria-hidden="true"></div>
+                </div>
+                <div class="knobReadout">
+                  <div class="knobTitle">Transição</div>
+                  <div id="transitionVolumeLabel" class="knobValue">80%</div>
+                </div>
+
+                <!-- input range “real” para o volume do som de transição -->
+                <input id="transitionVolume" class="hiddenRange" type="range" min="0" max="1" step="0.01" value="0.8" />
+              </div>
+
+              <div class="transitionPicker" aria-label="Seleção de som de transição">
+                <select id="transitionSound" title="Selecione o som usado nas transições (intervalo/fim do timer)">
+                  <option value="sweep" selected>Digital (subida/queda)</option>
+                  <option value="double">Duplo bip</option>
+                  <option value="bell">Sino suave</option>
+                  <option value="wood">Bloco (wood)</option>
+                  <option value="tick">Tick (ruído curto)</option>
+                  <option value="triad">Acorde (triad)</option>
+                  <option value="alarm">Despertador (relógio)</option>
+                  <option value="elevator">Elevador (ding)</option>
+                  <option value="buzzer">Buzzer (grave)</option>
+                  <option value="retro">Retro game</option>
+                
+                  <optgroup label="Realistas">
+                    <option value="alarm_real">Despertador (realista)</option>
+                    <option value="elevator_real">Elevador (realista)</option>
+                    <option value="kitchen_real">Timer de cozinha (realista)</option>
+                    <option value="chime_real">Chime corporativo (realista)</option>
+                  </optgroup>
+</select>
+                <button id="transitionTest" class="btn soft" type="button" title="Tocar um exemplo de som de transição">
+                  Testar
+                </button>
+              </div>
+              </div>
+            </label>
           </div>
    </div>
         </details>

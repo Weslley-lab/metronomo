@@ -1262,3 +1262,21 @@ center{ display:block; }
 :root[data-theme="warm"] .advanced > summary{
   background: linear-gradient(90deg, rgb(var(--a1) / 0.10), rgb(var(--a2) / 0.10));
 }
+
+
+/* --- Transição: seletor de som + botão de teste --- */
+.transitionPicker{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:10px;
+}
+.transitionPicker select{
+  flex: 1 1 auto;
+  min-width: 180px;
+}
+.transitionPicker .btn{
+  flex: 0 0 auto;
+  padding-left: 14px;
+  padding-right: 14px;
+}
