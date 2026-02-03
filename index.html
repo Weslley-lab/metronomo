@@ -22,8 +22,46 @@
         <!-- BLOCO ÚNICO: Timer + BPM (centralizados e grandes) + seletores logo abaixo -->
         <div class="card tempoCard" aria-label="Timer e BPM">
           <div class="tempoHeader">
-           <div class="status" id="statusPill">Parado</div>
-<div id="timerNote" class="note">O timer começa junto com o metrônomo.</div>
+            <div class="tempoHeaderLeft">
+              <div class="status" id="statusPill">Parado</div>
+            </div>
+
+            <div class="tempoHeaderRight">
+              <div class="headerNavCol" aria-label="Navegação de eventos">
+                <div class="headerNav">
+                  <button id="prevEventBtn" class="headerIconBtn" type="button" title="Evento anterior" aria-label="Evento anterior" disabled>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                  <button id="nextEventBtn" class="headerIconBtn" type="button" title="Próximo evento" aria-label="Próximo evento" disabled>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div id="timerNote" class="status headerNote" hidden></div>
+            </div>
+          </div>
+
+          <!-- Trilha de atalhos (próximo à borda direita; livre para adicionar mais ícones abaixo no futuro) -->
+          <div class="headerRightRail" aria-label="Atalhos rápidos">
+            <button id="bpmIncQuickBtn" class="bpmIncQuickBtn" type="button" title="BPM progressivo" aria-label="Liga/degliga BPM progressivo" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 18l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6 13l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6 8l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button id="polyQuickBtn" class="polyQuickBtn" type="button" title="Polirritmia" aria-label="Liga/desliga polirritmia" aria-pressed="false">
+              <span class="polyQuickIcon" aria-hidden="true"></span>
+            </button>
+			<button id="midiQuickBtn" class="midiQuickBtn" type="button" title="MIDI" aria-label="Liga/desliga MIDI" aria-pressed="false">
+              <span class="midiQuickIcon" aria-hidden="true"></span>
+            </button>
+
           </div>
 
           <div class="tempoCenter" aria-label="Mostradores">
@@ -77,67 +115,197 @@
               <div class="selectorTitle">BPM</div>
               <input id="bpmRange" class="bpmRangeHero" type="range" min="20" max="300" step="1" value="120" />
             <div class="rowBtns">
-              <button id="tap" class="btn soft" title="Toque no tempo para estimar o BPM">Tap tempo</button>
+              <button id="tap" class="btn soft" title="Toque no tempo para estimar o BPM">TAP TEMPO</button>
             </div> 
             </div>
           </div>
 
           <div class="tempoTransport" aria-label="Controles">
-            <button id="startStop" title="Clque ou pressione a tecla espaço." class="btn cta">INICIAR</button>
+            <!-- Botão principal (idle) -->
+            <button id="startStop" title="Clique ou pressione a tecla espaço." class="btn cta">INICIAR</button>
 
-          </div>
+            <!-- Após iniciar: o mesmo tamanho do botão INICIAR, apenas dividido ao meio -->
+            <div id="startSplit" class="startSplit" aria-label="Pausar/Parar" hidden>
+              <button id="mainPauseResume" class="btn cta splitLeft" type="button">PAUSAR</button>
+              <button id="mainStop" class="btn soft danger splitRight" type="button">PARAR</button>
+            </div>
+</div>
 
         </div>
 
+        <!-- Treino personalizado (colapsável, como Configurações) -->
+        <details class="advanced" id="trainingDetails">
+          <summary><center>PLAYLISTS</center></summary>
+
+          <aside id="trainingPanel" class="trainPanelInline trainPanelDetails" aria-label="Menu de treino personalizado">
+            <div class="trainBody">
+              <div class="trainRow trainRowTop">
+                <label class="trainField">
+                  <span>Selecionar playlist:</span>
+                  <select id="trainRoutineSelect" aria-label="Selecionar playlist"></select>
+                </label>
+
+                <div class="trainRowActions" aria-label="Ações do treino">
+  <button id="trainNewRoutine" class="trainRowIconBtn" type="button" title="Criar nova playlist" aria-label="Criar nova playlist">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <button id="trainRenameRoutine" class="trainRowIconBtn" type="button" title="Renomear playlist atual" aria-label="Renomear playlist atual">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 17.25V21h3.75L19.81 7.94l-3.75-3.75L3 17.25z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M14.06 4.19l3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+
+  <button id="trainDuplicateRoutine" class="trainRowIconBtn" type="button" title="Duplicar playlist atual" aria-label="Duplicar playlist atual">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 9h11v11H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M4 4h11v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+    </svg>
+  </button>
+
+  <button id="trainRoutineHistory" class="trainRowIconBtn" type="button" title="Histórico geral da playlist" aria-label="Histórico geral da playlist">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M8 9h8M8 13h8M8 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <button id="trainDeleteRoutine" class="trainRowIconBtn trainDeleteBtn" type="button" title="Excluir playlist atual" aria-label="Excluir playlist atual">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 7h12M9 7V5h6v2m-8 0v14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 11v7M14 11v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <button id="trainExport" class="trainRowIconBtn" type="button" title="Exportar playlists + histórico (JSON)" aria-label="Exportar playlists + histórico (JSON)">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M8 11l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <button id="trainImport" class="trainRowIconBtn" type="button" title="Importar playlists + histórico (JSON)" aria-label="Importar playlists + histórico (JSON)">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21V11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M8 13l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 4v3h16V4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>
+              </div>
+
+              <!-- Sessão de status removida do layout; mantém elementos para não quebrar funções -->
+              <div class="trainStatusGhost" aria-hidden="true">
+                <div id="trainNowLabel" class="trainNowLabel">Pronto para executar</div>
+                <div id="trainNowMeta" class="trainNowMeta">Crie seus eventos e clique em “INICIAR”.</div>
+              </div>
+
+                            <div class="trainEventsCard">
+                <div class="trainEventsHeader">
+                  <div class="trainEventsTitle">Eventos</div>
+                  <div class="trainEventsActions">
+                    <button id="trainAddEvent" class="btn cta mini midiLearnBtn" type="button">Adicionar evento</button>
+                  </div>
+                </div>
+
+                <div id="trainEventsTable" class="trainEventsTable" aria-label="Tabela de eventos do treino"></div>
+                <div class="trainEventsFooter" aria-label="Resumo dos eventos">
+                  <div id="trainEventsSummary" class="trainEventsSummary">Eventos: 0 • Duração total: 00:00</div>
+                </div>
+              </div>
+            </div>
+
+            <input id="trainImportFile" type="file" accept="application/json" style="display:none" />
+          </aside>
+        </details>
+
+
+  
         <!-- Configurações (colapsável) -->
         <details class="advanced" id="advanced">
           <summary><center>Configurações</center></summary>
 
           <div class="pomodoroBlock" aria-label="Timer e intervalos">
+		  <div class="polyTitle">INTERVALOS</div>
             <div class="togglesRow">
-			<div class="toggleGroup">
+              <div class="toggleGroup">
                 <div id="intervalStatus" class="toggleStatus">Intervalo desligado</div>
                 <label class="switch" title="Ativar/desativar intervalo (pausa entre ciclos)">
                   <input id="intervalEnabled" type="checkbox" />
                   <span class="switchTrack" aria-hidden="true"></span>
                 </label>
-            </div>
-           
+              </div>
 
-            <div class="Row">
-			<label class="field">
-              <div class="miniField">
-                <div class="miniLabel">Duração do intervalo:</div>
-                <div class="timeInputs compact" title="Intervalo (min:seg)">
-                  <input id="breakMin" class="timeInput" type="number" min="0" max="60" value="1" />
-                  <span class="colon">:</span>
-                  <input id="breakSec" class="timeInput" type="number" min="0" max="59" value="0" />
-				  <div class="miniLabel">Ciclos: </div>
-                <input id="cycles" class="numInput" type="number" min="1" max="99" value="1" />
+              <div class="Row">
+                <div class="miniField">
+                  <div class="miniLabel">Duração do intervalo:</div>
+                  <div class="timeInputs compact" title="Intervalo (min:seg)">
+                    <input id="breakMin" class="timeInput" type="number" min="0" max="60" value="1" />
+                    <span class="colon">:</span>
+                    <input id="breakSec" class="timeInput" type="number" min="0" max="59" value="0" />
+                    <div class="miniLabel">Ciclos:</div>
+                    <input id="cycles" class="numInput" type="number" min="1" max="99" value="1" />
+                  </div>
                 </div>
               </div>
- </label>
-           
             </div>
           </div>
- </div>
-         
 
-          <!-- Célula rítmica (agora dentro das configurações) -->
+          <!-- Incremento progressivo de BPM -->
+          <div class="pomodoroBlock" aria-label="Incremento de BPM">
+		  <div class="polyTitle">BPM PROGRESSIVO</div>
+            <div class="bpmIncRow">
+              <div class="toggleGroup bpmIncToggle">
+                <div id="bpmIncStatus" class="toggleStatus">BPM PROGRESSIVO DESLIGADO</div>
+                <label class="switch" title="Ativar/desativar incremento progressivo de BPM">
+                  <input id="bpmIncEnabled" type="checkbox" />
+                  <span class="switchTrack" aria-hidden="true"></span>
+                </label>
+              </div>
+
+              <label class="field bpmIncField">
+                <span>Aumento por:</span>
+                <select id="bpmIncMode" aria-label="Aumento por">
+                  <option value="bar">Compasso</option>
+                  <option value="time">Tempo</option>
+                </select>
+              </label>
+
+              <div class="bpmIncControls" aria-label="Configuração do incremento">
+                <div class="miniLabel">Aumentar</div>
+                <input id="bpmIncStep" class="numInput" type="number" min="1" max="100" step="1" value="5" aria-label="Quantidade de BPM a aumentar" />
+                <div class="miniLabel">bpms a cada</div>
+
+                <div id="bpmIncEveryBarsWrap" class="bpmIncEvery">
+                  <input id="bpmIncEveryBars" class="numInput" type="number" min="1" max="999" step="1" value="4" aria-label="A cada N compassos" />
+                  <div class="miniLabel">compassos</div>
+                </div>
+
+                <div id="bpmIncEveryTimeWrap" class="bpmIncEvery" hidden>
+                  <input id="bpmIncEveryMin" class="timeInput" type="number" min="0" max="99" step="1" value="0" aria-label="Minutos" />
+                  <span class="colon">:</span>
+                  <input id="bpmIncEverySec" class="timeInput" type="number" min="0" max="59" step="1" value="30" aria-label="Segundos" />
+                  <div class="miniLabel">minutos</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+<!-- Célula rítmica (agora dentro das configurações) -->
        <div class="pomodoroBlock">
-
+<div class="polyTitle">COMPASSO</div>
             <div class="advancedGrid">
-			  <label class="field">
+			<label class="field">
               <span>Compasso</span>
               <div class="row">
                 <input id="tsNum" type="number" min="1" max="32" value="4" />
                 <span class="sep">/</span>
-                <select id="tsDen" >
-                  <option value="4" selected>4</option>
-                  <option value="2">2</option>
-                  <option value="8">8</option>
-                  <option value="16">16</option>
-                </select>
+                <input id="tsDen" type="number" min="1" max="64" value="4" />
               </div>
             </label>
 
@@ -153,9 +321,9 @@
             </label>
               <label class="field">
                 <div class="legend" aria-label="Legenda">
-                  <span class="chip strong">F: Forte</span>
-                  <span class="chip weak">f: Fraco</span>
-                  <span class="chip rest">-: Pausa</span>
+                  <span class="chip strong"><span class="glyph">■</span>: Forte</span>
+                  <span class="chip weak"><span class="glyph">□</span>: Fraco</span>
+                  <span class="chip rest"><span class="glyph">‒</span>: Pausa</span>
                 </div>
 				</label>
 				<label class="field">
@@ -168,96 +336,591 @@
               <div id="patternGrid" class="patternGrid" aria-label="Editor de célula rítmica"></div>
             </div>
 
+            <!-- POLIRRITMIA (metrônomo extra seguindo o BPM principal) -->
+            <div class="polySection" aria-label="Polirritmia">
+              <div class="polyTitle">POLIRRITMIA</div>
+
+              <div class="polyTopGrid">
+                <div class="toggleGroup polyToggle">
+                  <div id="polyStatus" class="toggleStatus">POLIRRITMIA DESLIGADA</div>
+                  <label class="switch" title="Ativar/desativar polirritmia">
+                    <input id="polyEnabled" type="checkbox" />
+                    <span class="switchTrack" aria-hidden="true"></span>
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>Compasso</span>
+                  <div class="row">
+                    <input id="polyTsNum" type="number" min="1" max="32" value="4" />
+                    <span class="sep">/</span>
+                    <input id="polyTsDen" type="number" min="1" max="64" value="4" />
+                  </div>
+                </label>
+
+                <label class="field">
+                  <span>Resolução</span>
+                  <select id="polyResolution">
+                    <option value="1">Semínima (1 por tempo)</option>
+                    <option value="2" selected>Colcheia (2 por tempo)</option>
+                    <option value="3">Tercina (3 por tempo)</option>
+                    <option value="4">Semicolcheia (4 por tempo)</option>
+                    <option value="6">Sextina (6 por tempo)</option>
+                  </select>
+                </label>
+
+                <section class="polySoundBlock" aria-label="Som do poly">
+                  <div class="knobRow polyKnobRow">
+                    <div id="polyVolumeKnob" class="knob knobSm" role="slider" tabindex="0"
+                         aria-label="Volume do poly" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+                      <div class="knobNeedle" aria-hidden="true"></div>
+                    </div>
+                    <div class="knobReadout">
+                      <div class="knobTitle">Volume</div>
+                      <div id="polyVolumeLabel" class="knobValue">70%</div>
+                    </div>
+                    <input id="polyVolume" class="hiddenRange" type="range" min="0" max="1" step="0.01" value="0.7" />
+                  </div>
+
+                  <div class="settingsBottomRow polySoundRow" aria-label="Seleção de som do poly">
+                    <select id="polySound" title="Selecione o som do poly">
+                      <option value="classic" selected>Clássico</option>
+                      <option value="wood">Wood (grave)</option>
+                      <option value="click">Click (curto)</option>
+                    </select>
+                  </div>
+                </section>
+              </div>
+
+              <div class="patternWrap polyPatternWrap">
+                <div id="polyPatternGrid" class="patternGrid" aria-label="Editor de célula rítmica (Polirritmia)"></div>
+              </div>
+            </div>
+
 
           </div>
-<div class="pomodoroBlock" aria-label="Timer e intervalos">
-          <div class="advancedGrid">
-		  <label class="field">
-              <span>Tema</span>
-              <select id="theme">
-                <option value="cyber" selected>Neon Grid (Arcade)</option>
-                <option value="apple">Holo Day (Light)</option>
-                <option value="mono">Blackout Minimal</option>
-                <option value="mono-cyan">Blackout Cyan</option>
-                <option value="mono-magenta">Blackout Magenta</option>
-                <option value="mono-lime">Blackout Lime</option>
-                <option value="warm">Amber Studio</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Som</span>
-              <select id="sound">
-                <option value="classic" selected>Clássico</option>
-                <option value="wood">Wood (grave)</option>
-                <option value="click">Click (curto)</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Volume</span>
-              <div class="knobRow">
-                <div id="volumeKnob" class="knob" role="slider" tabindex="0"
-                     aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
-                  <div class="knobNeedle" aria-hidden="true"></div>
-                </div>
-                <div class="knobReadout">
-                  <div class="knobTitle">Volume</div>
-                  <div id="volumeLabel" class="knobValue">70%</div>
-                </div>
+<div class="pomodoroBlock" aria-label="Som, transição e tema">
+  <div class="settingsBottomGrid">
 
-                <!-- mantém um input range “real” para compatibilidade com o áudio/estado -->
-                <input id="volume" class="hiddenRange" type="range" min="0" max="1" step="0.01" value="0.7" />
-              </div>
-            </label>
+    <!-- SOM (metrônomo) -->
+    <section class="settingsBlock" aria-label="Som do metrônomo">
+      <div class="settingsBlockTitle">METRONOMO</div>
 
-            <label class="field">
-              <span>Transição</span>
-              <div class="knobRow">
-                <div id="transitionVolumeKnob" class="knob" role="slider" tabindex="0"
-                     aria-label="Volume de transição" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
-                  <div class="knobNeedle" aria-hidden="true"></div>
-                </div>
-                <div class="knobReadout">
-                  <div class="knobTitle">Transição</div>
-                  <div id="transitionVolumeLabel" class="knobValue">80%</div>
-                </div>
+      <div class="knobRow">
+        <div id="volumeKnob" class="knob" role="slider" tabindex="0"
+             aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+          <div class="knobNeedle" aria-hidden="true"></div>
+        </div>
+        <div class="knobReadout">
+          <div class="knobTitle">Volume</div>
+          <div id="volumeLabel" class="knobValue">70%</div>
+        </div>
 
-                <!-- input range “real” para o volume do som de transição -->
-                <input id="transitionVolume" class="hiddenRange" type="range" min="0" max="1" step="0.01" value="0.8" />
-              </div>
+        <!-- mantém um input range “real” para compatibilidade com o áudio/estado -->
+        <input id="volume" class="hiddenRange" type="range" min="0" max="1" step="0.01" value="0.7" />
+      </div>
 
-              <div class="transitionPicker" aria-label="Seleção de som de transição">
-                <select id="transitionSound" title="Selecione o som usado nas transições (intervalo/fim do timer)">
-                  <option value="sweep" selected>Digital (subida/queda)</option>
-                  <option value="double">Duplo bip</option>
-                  <option value="bell">Sino suave</option>
-                  <option value="wood">Bloco (wood)</option>
-                  <option value="tick">Tick (ruído curto)</option>
-                  <option value="triad">Acorde (triad)</option>
-                  <option value="alarm">Despertador (relógio)</option>
-                  <option value="elevator">Elevador (ding)</option>
-                  <option value="buzzer">Buzzer (grave)</option>
-                  <option value="retro">Retro game</option>
-                
-                  <optgroup label="Realistas">
-                    <option value="alarm_real">Despertador (realista)</option>
-                    <option value="elevator_real">Elevador (realista)</option>
-                    <option value="kitchen_real">Timer de cozinha (realista)</option>
-                    <option value="chime_real">Chime corporativo (realista)</option>
-                  </optgroup>
-</select>
-                <button id="transitionTest" class="btn soft" type="button" title="Tocar um exemplo de som de transição">
-                  Testar
-                </button>
-              </div>
-              </div>
+      <div class="settingsBottomRow" aria-label="Seleção de som do metrônomo">
+        <select id="sound" title="Selecione o som do metrônomo">
+          <option value="classic" selected>Clássico</option>
+          <option value="wood">Wood (grave)</option>
+          <option value="click">Click (curto)</option>
+        </select>
+        <button id="soundTest" class="btn soft" type="button" title="Testar o som do metrônomo">Testar</button>
+      </div>
+    </section>
+
+    <!-- TRANSIÇÃO -->
+    <section class="settingsBlock" aria-label="Som de transição">
+      <div class="settingsBlockTitle">TRANSIÇÃO</div>
+
+      <div class="knobRow">
+        <div id="transitionVolumeKnob" class="knob" role="slider" tabindex="0"
+             aria-label="Volume de transição" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
+          <div class="knobNeedle" aria-hidden="true"></div>
+        </div>
+        <div class="knobReadout">
+          <div class="knobTitle">VOLUME</div>
+          <div id="transitionVolumeLabel" class="knobValue">80%</div>
+        </div>
+
+        <!-- input range “real” para o volume do som de transição -->
+        <input id="transitionVolume" class="hiddenRange" type="range" min="0" max="1" step="0.01" value="0.8" />
+      </div>
+
+      <div class="settingsBottomRow" aria-label="Seleção de som de transição">
+        <select id="transitionSound" title="Selecione o som usado nas transições (intervalo/fim do timer)">
+          <option value="sweep" selected>Digital (subida/queda)</option>
+          <option value="double">Duplo bip</option>
+          <option value="bell">Sino suave</option>
+          <option value="wood">Bloco (wood)</option>
+          <option value="tick">Tick (ruído curto)</option>
+          <option value="triad">Acorde (triad)</option>
+          <option value="alarm">Despertador (relógio)</option>
+          <option value="elevator">Elevador (ding)</option>
+          <option value="buzzer">Buzzer (grave)</option>
+          <option value="retro">Retro game</option>
+          <optgroup label="Realistas">
+            <option value="alarm_real">Despertador (realista)</option>
+            <option value="elevator_real">Elevador (realista)</option>
+            <option value="kitchen_real">Timer de cozinha (realista)</option>
+            <option value="chime_real">Chime corporativo (realista)</option>
+          </optgroup>
+        </select>
+        <button id="transitionTest" class="btn soft" type="button" title="Tocar um exemplo de som de transição">Testar</button>
+      </div>
+    </section>
+
+    <!-- TEMA -->
+    <section class="settingsBlock" aria-label="Tema">
+      <div class="settingsBlockTitle">TEMA</div>
+      <select id="theme" title="Selecione o tema visual">
+        <option value="cyber" selected>Neon Grid (Arcade)</option>
+        <option value="apple">Holo Day (Light)</option>
+        <option value="mono">Blackout Minimal</option>
+        <option value="mono-cyan">Blackout Cyan</option>
+        <option value="mono-magenta">Blackout Magenta</option>
+        <option value="mono-lime">Blackout Lime</option>
+        <option value="mono-amber">Blackout Amber</option>
+        <option value="mono-violet">Blackout Violet</option>
+        <option value="mono-sapphire">Blackout Sapphire</option>
+        <option value="mono-crimson">Blackout Crimson</option>
+        <option value="mono-mint">Blackout Mint</option>
+        <option value="offwhite">Offwhite Minimal</option>
+        <option value="offwhite-cyan">Offwhite Cyan</option>
+        <option value="offwhite-magenta">Offwhite Magenta</option>
+        <option value="offwhite-lime">Offwhite Lime</option>
+        <option value="offwhite-amber">Offwhite Amber</option>
+        <option value="offwhite-violet">Offwhite Violet</option>
+        <option value="offwhite-sapphire">Offwhite Sapphire</option>
+        <option value="offwhite-crimson">Offwhite Crimson</option>
+        <option value="offwhite-mint">Offwhite Mint</option>
+        <option value="warm">Amber Studio</option>
+      </select>
+
+      <div class="settingsBlockTitle settingsBlockTitleSub">TAMANHO</div>
+      <select id="appScale" title="Tamanho do aplicativo (zoom geral)">
+        <option value="50">50%</option>
+        <option value="75">75%</option>
+        <option value="100" selected>100%</option>
+        <option value="125">125%</option>
+        <option value="150">150%</option>
+        <option value="175">175%</option>
+        <option value="200">200%</option>
+      </select>
+    </section>
+
+    <!-- MIDI -->
+    <section class="settingsBlock midiBlock" aria-label="MIDI">
+      <div class="polyTitle">MIDI</div>
+
+      <div class="midiCard" aria-label="Configurações MIDI">
+        <!-- Coluna 1: ligar MIDI + dispositivo + canal -->
+        <div class="midiLeft">
+          <div class="midiTopRow">
+            <div class="midiStatusWrap">
+              <div id="midiStatus" class="midiStatus">MIDI: desligado</div>
+              <div id="midiActivity" class="midiActivity" title="Atividade MIDI" aria-hidden="true"></div>
+            </div>
+            <label class="switch" title="Ativar controle MIDI">
+              <input id="midiEnabled" type="checkbox" />
+              <span class="switchTrack" aria-hidden="true"></span>
             </label>
           </div>
-   </div>
+
+          <label class="field">
+            <span>Dispositivo</span>
+            <select id="midiInput" title="Selecione a entrada MIDI"></select>
+          </label>
+
+          <label class="field">
+            <span>Canal</span>
+            <select id="midiChannel" title="Filtrar canal MIDI">
+              <option value="0" selected>Qualquer</option>
+              <option value="1">Canal 1</option>
+              <option value="2">Canal 2</option>
+              <option value="3">Canal 3</option>
+              <option value="4">Canal 4</option>
+              <option value="5">Canal 5</option>
+              <option value="6">Canal 6</option>
+              <option value="7">Canal 7</option>
+              <option value="8">Canal 8</option>
+              <option value="9">Canal 9</option>
+              <option value="10">Canal 10</option>
+              <option value="11">Canal 11</option>
+              <option value="12">Canal 12</option>
+              <option value="13">Canal 13</option>
+              <option value="14">Canal 14</option>
+              <option value="15">Canal 15</option>
+              <option value="16">Canal 16</option>
+            </select>
+          </label>
+
+          <label class="field">
+  <span>Aumento de BPM</span>
+  <input id="midiBpmStep" type="number" min="1" max="300" step="1" value="1" inputmode="numeric"
+         title="Incremento/decremento de BPM ao receber BPM + / BPM -" />
+</label>
+
+          <div class="midiToggles">
+            <label class="check">
+              <input id="midiLearnChannel" type="checkbox" />
+              <span>Aprender canal no MIDI Learn</span>
+            </label>
+            <label class="check">
+              <input id="midiStrict" type="checkbox" />
+              <span>Aceitar apenas comandos mapeados</span>
+            </label>
+          </div>
+
+          <div class="note tiny">Use <b>Learn</b> na tabela e mova o controle no seu hardware.</div>
+		  <div class="note tiny">Dispara no “press” (CC ≥ 64 / Note On). Debounce interno para controladores toggle.</div>
+        </div>
+
+        <!-- Coluna 2: tabela de mapeamento -->
+        <div class="midiRight">
+          <div class="midiTableWrap">
+            <table class="midiTable" aria-label="Mapeamento MIDI">
+              <thead>
+                <tr>
+                  <th>Função</th>
+                  <th>Tipo</th>
+                  <th>Comando</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="midiMapBody">
+                                <tr class="midiRow" data-action="playToggle">
+                  <td class="midiFn">Play/Pause/Retomar</td>
+                  <td>
+                    <select class="midiType">
+                      <option value="cc" selected>CC</option>
+                      <option value="note">Note</option>
+                    </select>
+                  </td>
+                  <td><input class="midiNum" type="number" min="0" max="127" value="20" /></td>
+                  <td><button class="btn cta mini midiLearnBtn" type="button">Learn</button></td>
+                </tr>
+
+                <tr class="midiRow" data-action="stop">
+                  <td class="midiFn">Parar</td>
+                  <td>
+                    <select class="midiType">
+                      <option value="cc" selected>CC</option>
+                      <option value="note">Note</option>
+                    </select>
+                  </td>
+                  <td><input class="midiNum" type="number" min="0" max="127" value="22" /></td>
+                  <td><button class="btn cta mini midiLearnBtn" type="button">Learn</button></td>
+                </tr>
+
+                <tr class="midiRow" data-action="bpmUp">
+                  <td class="midiFn">BPM +</td>
+                  <td>
+                    <select class="midiType">
+                      <option value="cc" selected>CC</option>
+                      <option value="note">Note</option>
+                    </select>
+                  </td>
+                  <td><input class="midiNum" type="number" min="0" max="127" value="23" /></td>
+                  <td><button class="btn cta mini midiLearnBtn" type="button">Learn</button></td>
+                </tr>
+
+                <tr class="midiRow" data-action="bpmDown">
+                  <td class="midiFn">BPM -</td>
+                  <td>
+                    <select class="midiType">
+                      <option value="cc" selected>CC</option>
+                      <option value="note">Note</option>
+                    </select>
+                  </td>
+                  <td><input class="midiNum" type="number" min="0" max="127" value="24" /></td>
+                  <td><button class="btn cta mini midiLearnBtn" type="button">Learn</button></td>
+                </tr>
+
+                <tr class="midiRow" data-action="prevEvent">
+                  <td class="midiFn">Evento anterior</td>
+                  <td>
+                    <select class="midiType">
+                      <option value="cc" selected>CC</option>
+                      <option value="note">Note</option>
+                    </select>
+                  </td>
+                  <td><input class="midiNum" type="number" min="0" max="127" value="25" /></td>
+                  <td><button class="btn cta mini midiLearnBtn" type="button">Learn</button></td>
+                </tr>
+
+                <tr class="midiRow" data-action="nextEvent">
+                  <td class="midiFn">Próximo evento</td>
+                  <td>
+                    <select class="midiType">
+                      <option value="cc" selected>CC</option>
+                      <option value="note">Note</option>
+                    </select>
+                  </td>
+                  <td><input class="midiNum" type="number" min="0" max="127" value="26" /></td>
+                  <td><button class="btn cta mini midiLearnBtn" type="button">Learn</button></td>
+                </tr>
+
+                <tr class="midiRow" data-action="tapTempo">
+                  <td class="midiFn">Tap Tempo</td>
+                  <td>
+                    <select class="midiType">
+                      <option value="cc" selected>CC</option>
+                      <option value="note">Note</option>
+                    </select>
+                  </td>
+                  <td><input class="midiNum" type="number" min="0" max="127" value="64" /></td>
+                  <td><button class="btn cta mini midiLearnBtn" type="button">Learn</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+		</div>
+      </div>
+    </section>
+
+
+  </div>
+ </div>
         </details>
 
       </section>
     </main>
   </div>
+
+
+  
+  <!-- Modal: Adicionar evento (Treino) -->
+  <div id="eventModalOverlay" class="modalOverlay" hidden>
+    <div id="eventModal" class="modalCard" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+      <div class="modalHeader">
+        <div id="eventModalTitle" class="modalTitle">Adicionar evento</div>
+        <button id="eventModalClose" class="btn soft miniIcon" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="modalGrid">
+          <label class="field">
+            <span>Tipo de evento</span>
+            <select id="eventType">
+              <option value="timer" selected>Metrônomo</option>
+              <option value="warmup">Aquecimento</option>
+              <option value="interval">Intervalo</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Nome</span>
+            <input id="eventName" type="text" placeholder="Ex: Aquecimento" />
+          </label>
+
+          <label class="field">
+            <span>Tags (separe por vírgula)</span>
+            <input id="eventTags" type="text" placeholder="ex: aquecimento, técnica, groove" />
+          </label>
+
+          <label class="field">
+            <span>Duração (MM:SS)</span>
+            <input id="eventDuration" class="trainDurInput" type="text" inputmode="numeric" value="05:00" />
+          </label>
+
+          <label class="field" id="eventBpmField">
+            <span>BPM</span>
+            <input id="eventBpm" class="trainBpmInput" type="number" min="20" max="300" step="1" value="120" />
+          </label>
+
+
+          <label class="field" id="eventWarmupBpmField" style="display:none;">
+            <span>Rampa de BPM</span>
+            <div class="row">
+              <input id="eventWarmupBpmStart" class="trainBpmInput" type="number" min="20" max="300" step="1" value="100" />
+              <span class="sep">→</span>
+              <input id="eventWarmupBpmEnd" class="trainBpmInput" type="number" min="20" max="300" step="1" value="140" />
+            </div>
+          </label>
+
+          <label class="field" id="eventWarmupCurveField" style="display:none;">
+            <span>Curva</span>
+            <select id="eventWarmupCurve">
+              <option value="linear" selected>Linear</option>
+              <option value="exp">Exponencial</option>
+            </select>
+          </label>
+
+          <label class="field" id="eventMeterModeField">
+            <span>Tipo de compasso</span>
+            <select id="eventMeterMode">
+              <option value="fixed" selected>Fixo</option>
+              <option value="variable">Variável (sequência)</option>
+            </select>
+          </label>
+
+          <label class="field" id="eventMeterField">
+            <span>Compasso</span>
+            <div class="row">
+              <input id="eventTsNum" type="number" min="1" max="32" value="4" />
+              <span class="sep">/</span>
+              <input id="eventTsDen" type="number" min="1" max="64" value="4" />
+            </div>
+          </label>
+
+          <label class="field" id="eventResolutionField">
+            <span>Resolução</span>
+            <select id="eventResolution">
+              <option value="1">Semínima (1 por tempo)</option>
+              <option value="2" selected>Colcheia (2 por tempo)</option>
+              <option value="3">Tercina (3 por tempo)</option>
+              <option value="4">Semicolcheia (4 por tempo)</option>
+              <option value="6">Sextina (6 por tempo)</option>
+            </select>
+          </label>
+
+          <div class="field modalSpan2" id="eventPatternField">
+            <span>Padrão do compasso</span>
+            <div class="legend" aria-label="Legenda">
+              <span class="chip strong"><span class="glyph">■</span>: Forte</span>
+              <span class="chip weak"><span class="glyph">□</span>: Fraco</span>
+              <span class="chip rest"><span class="glyph">‒</span>: Pausa</span>
+            </div>
+            <div class="note">Padrão: <span id="eventPatternText">—</span></div>
+            <div class="note" id="eventMeterMeta">4/4 • 2 subdivisões</div>
+
+            <div class="patternWrap" style="margin-top:10px;">
+              <div id="eventPatternGrid" class="patternGrid" aria-label="Editor de célula rítmica do evento"></div>
+            </div>
+            <div class="note tiny">Clique para alternar (— → f → F). Botão direito para pausa.</div>
+          </div>
+
+          <div class="field modalSpan2" id="eventCustomMetersField" style="display:none;">
+            <span>Sequência de compassos (loop)</span>
+            <div class="note">Configure uma lista de compassos que será repetida em loop até o término do tempo.</div>
+
+            <div id="eventCustomMetersList" class="customMetersList" aria-label="Lista de compassos customizados"></div>
+
+            <button id="eventCustomMetersAdd" class="btn soft wideAddBtn" type="button">+ Adicionar compasso</button>
+          </div>
+
+<label class="field">
+            <span>Cor</span>
+            <input id="eventColor" type="color" value="#00ffd6" />
+          </label>
+        </div>
+      </div>
+
+      <div class="modalFooter">
+        <button id="eventModalCancel" class="btn soft" type="button">Cancelar</button>
+        <button id="eventModalConfirm" class="btn cta" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal: Renomear rotina (Treino) -->
+  <div id="routineRenameOverlay" class="modalOverlay" hidden>
+    <div id="routineRenameModal" class="modalCard modalSmall" role="dialog" aria-modal="true" aria-labelledby="routineRenameTitle">
+      <div class="modalHeader">
+        <div id="routineRenameTitle" class="modalTitle">Renomear rotina</div>
+        <button id="routineRenameClose" class="btn soft miniIcon" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="modalGrid">
+          <label class="field modalSpan2">
+            <span>Novo nome</span>
+            <input id="routineRenameInput" type="text" maxlength="60" placeholder="Ex: Aquecimento" />
+          </label>
+        </div>
+      </div>
+
+      <div class="modalFooter">
+        <button id="routineRenameCancel" class="btn soft" type="button">Cancelar</button>
+        <button id="routineRenameConfirm" class="btn cta" type="button">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+    
+  <!-- Modal: Excluir rotina (Treino) -->
+  <div id="routineDeleteOverlay" class="modalOverlay" hidden>
+    <div id="routineDeleteModal" class="modalCard modalSmall" role="dialog" aria-modal="true" aria-labelledby="routineDeleteTitle">
+      <div class="modalHeader">
+        <div id="routineDeleteTitle" class="modalTitle">Excluir rotina</div>
+        <button id="routineDeleteClose" class="btn soft miniIcon" type="button" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modalBody">
+        <div id="routineDeleteText" class="modalHint">Tem certeza que deseja excluir esta rotina?</div>
+      </div>
+      <div class="modalFooter">
+        <button id="routineDeleteCancel" class="btn soft" type="button">Cancelar</button>
+        <button id="routineDeleteConfirm" class="btn danger" type="button">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+<!-- Modal: Evolução do evento (Treino) -->
+  <div id="eventHistoryOverlay" class="modalOverlay" hidden>
+    <div id="eventHistoryModal" class="modalCard modalWide" role="dialog" aria-modal="true" aria-labelledby="eventHistoryTitle">
+      <div class="modalHeader">
+        <div id="eventHistoryTitle" class="modalTitle">Evolução</div>
+        <button id="eventHistoryClose" class="btn soft miniIcon" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="historyChartWrap">
+          <canvas id="eventHistoryCanvas" width="860" height="340" aria-label="Gráfico de evolução (BPM x Datas)"></canvas>
+        </div>
+        <div id="eventHistoryEmpty" class="historyEmpty" hidden>Sem histórico ainda. Preencha a tabela de histórico deste evento para gerar pontos no gráfico.</div>
+      </div>
+
+      <div class="modalFooter">
+        <button id="eventHistoryOk" class="btn cta" type="button">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Histórico geral da rotina (Treino) -->
+  <div id="routineHistoryOverlay" class="modalOverlay" hidden>
+    <div id="routineHistoryModal" class="modalCard modalWide" role="dialog" aria-modal="true" aria-labelledby="routineHistoryTitle">
+      <div class="modalHeader">
+        <div id="routineHistoryTitle" class="modalTitle">Histórico geral</div>
+        <button id="routineHistoryClose" class="btn soft miniIcon" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="routineHistBar">
+          <div class="routineHistHint">Somente eventos do tipo Metrônomo</div>
+          <div class="routineHistControls">
+            <label class="routineHistLabel" for="routineHistFilter">Rotina</label>
+            <select id="routineHistFilter" class="routineHistSelect" aria-label="Filtrar rotina do histórico geral"></select>
+
+            <label class="routineHistLabel" for="routineHistSort">Ordem</label>
+            <select id="routineHistSort" class="routineHistSelect" aria-label="Ordenação dos eventos">
+              <option value="original">Original</option>
+              <option value="alpha">A–Z</option>
+            </select>
+
+            <div id="routineHistRoutineName" class="routineHistHint">—</div>
+          </div>
+        </div>
+
+        <div id="routineHistoryEmpty" class="historyEmpty" hidden>Nenhum evento de metrônomo nesta rotina.</div>
+
+        <div id="routineHistoryTableWrap" class="routineHistTableWrap" aria-label="Tabela de histórico geral da rotina"></div>
+
+        <!-- Mini popup: gráfico de progresso (simplificado) -->
+        <div id="routineHistMini" class="routineHistMiniChart" hidden>
+          <div class="routineHistMiniHeader">
+            <div id="routineHistMiniTitle" class="routineHistMiniTitle">Progresso</div>
+            <button id="routineHistMiniClose" class="btn soft miniIcon" type="button" aria-label="Fechar">✕</button>
+          </div>
+          <canvas id="routineHistMiniCanvas" width="340" height="150" aria-label="Mini gráfico de progresso (BPM)"></canvas>
+          <div id="routineHistMiniEmpty" class="routineHistMiniEmpty" hidden>Sem dados para exibir.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <script src="./renderer.js"></script>
 </body>

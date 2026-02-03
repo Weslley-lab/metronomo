@@ -24,6 +24,9 @@
   --radius2: 22px;
   --font: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 
+  /* Beat glyphs (■ □ ‒) sizing across the app */
+  --glyph-size: 27px; /* ~3x */
+
   /* Background + overlays */
   --body-bg:
     radial-gradient(900px 560px at 15% 10%, rgb(var(--a1) / 0.18), transparent 56%),
@@ -260,6 +263,668 @@
   --card-glow2: rgb(var(--a2) / 0.05);
 }
 
+/* BLACKOUT AMBER */
+:root[data-theme="mono-amber"]{
+  color-scheme: dark;
+  --a1: 255 170 0;
+  --a2: 255 85 0;
+  --a3: 255 230 180;
+
+  --ok: 255 170 0;
+  --warn: 255 230 180;
+  --danger: 255 70 90;
+
+  --bg0: #07080b;
+  --bg1: #0d0f14;
+
+  --panel: rgba(18,20,26,0.78);
+  --panel2: rgba(18,20,26,0.62);
+  --border: rgba(255,255,255,0.08);
+
+  --text: rgba(250,250,252,0.94);
+  --muted: rgba(250,250,252,0.62);
+  --muted2: rgba(250,250,252,0.44);
+
+  --shadow: 0 20px 60px rgba(0,0,0,0.60);
+  --radius: 14px;
+  --radius2: 18px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 50% -10%, rgb(var(--a1) / 0.10), transparent 55%),
+    radial-gradient(820px 520px at 10% 0%, rgb(var(--a2) / 0.08), transparent 55%),
+    radial-gradient(820px 560px at 95% 110%, rgb(var(--a3) / 0.06), transparent 60%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(255,255,255,0.03);
+  --grid-line2: rgba(255,255,255,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.08);
+  --card-glow2: rgb(var(--a2) / 0.05);
+
+  /* Pattern cell fills (blackout accent) */
+  --step-neutral-bg: rgba(255,255,255,0.06);
+  --step-strong-bg: rgb(var(--a1) / 0.22);
+  --step-weak-bg:   rgb(var(--a1) / 0.14);
+  --step-rest-bg:   rgba(255,255,255,0.05);
+}
+
+
+/* BLACKOUT VIOLET */
+:root[data-theme="mono-violet"]{
+  color-scheme: dark;
+  --a1: 170 90 255;
+  --a2: 255 85 200;
+  --a3: 210 210 255;
+
+  --ok: 170 90 255;
+  --warn: 210 210 255;
+  --danger: 255 80 120;
+
+  --bg0: #07080b;
+  --bg1: #0d0f14;
+
+  --panel: rgba(18,20,26,0.78);
+  --panel2: rgba(18,20,26,0.62);
+  --border: rgba(255,255,255,0.08);
+
+  --text: rgba(250,250,252,0.94);
+  --muted: rgba(250,250,252,0.62);
+  --muted2: rgba(250,250,252,0.44);
+
+  --shadow: 0 20px 60px rgba(0,0,0,0.60);
+  --radius: 14px;
+  --radius2: 18px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 50% -10%, rgb(var(--a1) / 0.10), transparent 55%),
+    radial-gradient(820px 520px at 10% 0%, rgb(var(--a2) / 0.08), transparent 55%),
+    radial-gradient(820px 560px at 95% 110%, rgb(var(--a3) / 0.06), transparent 60%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(255,255,255,0.03);
+  --grid-line2: rgba(255,255,255,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.08);
+  --card-glow2: rgb(var(--a2) / 0.05);
+
+  /* Pattern cell fills (blackout accent) */
+  --step-neutral-bg: rgba(255,255,255,0.06);
+  --step-strong-bg: rgb(var(--a1) / 0.22);
+  --step-weak-bg:   rgb(var(--a1) / 0.14);
+  --step-rest-bg:   rgba(255,255,255,0.05);
+}
+
+
+/* BLACKOUT SAPPHIRE */
+:root[data-theme="mono-sapphire"]{
+  color-scheme: dark;
+  --a1: 80 170 255;
+  --a2: 0 100 255;
+  --a3: 200 235 255;
+
+  --ok: 80 170 255;
+  --warn: 200 235 255;
+  --danger: 255 80 80;
+
+  --bg0: #07080b;
+  --bg1: #0d0f14;
+
+  --panel: rgba(18,20,26,0.78);
+  --panel2: rgba(18,20,26,0.62);
+  --border: rgba(255,255,255,0.08);
+
+  --text: rgba(250,250,252,0.94);
+  --muted: rgba(250,250,252,0.62);
+  --muted2: rgba(250,250,252,0.44);
+
+  --shadow: 0 20px 60px rgba(0,0,0,0.60);
+  --radius: 14px;
+  --radius2: 18px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 50% -10%, rgb(var(--a1) / 0.10), transparent 55%),
+    radial-gradient(820px 520px at 10% 0%, rgb(var(--a2) / 0.08), transparent 55%),
+    radial-gradient(820px 560px at 95% 110%, rgb(var(--a3) / 0.06), transparent 60%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(255,255,255,0.03);
+  --grid-line2: rgba(255,255,255,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.08);
+  --card-glow2: rgb(var(--a2) / 0.05);
+
+  /* Pattern cell fills (blackout accent) */
+  --step-neutral-bg: rgba(255,255,255,0.06);
+  --step-strong-bg: rgb(var(--a1) / 0.22);
+  --step-weak-bg:   rgb(var(--a1) / 0.14);
+  --step-rest-bg:   rgba(255,255,255,0.05);
+}
+
+
+/* BLACKOUT CRIMSON */
+:root[data-theme="mono-crimson"]{
+  color-scheme: dark;
+  --a1: 255 70 110;
+  --a2: 255 140 60;
+  --a3: 255 220 220;
+
+  --ok: 255 70 110;
+  --warn: 255 220 220;
+  --danger: 255 70 110;
+
+  --bg0: #07080b;
+  --bg1: #0d0f14;
+
+  --panel: rgba(18,20,26,0.78);
+  --panel2: rgba(18,20,26,0.62);
+  --border: rgba(255,255,255,0.08);
+
+  --text: rgba(250,250,252,0.94);
+  --muted: rgba(250,250,252,0.62);
+  --muted2: rgba(250,250,252,0.44);
+
+  --shadow: 0 20px 60px rgba(0,0,0,0.60);
+  --radius: 14px;
+  --radius2: 18px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 50% -10%, rgb(var(--a1) / 0.10), transparent 55%),
+    radial-gradient(820px 520px at 10% 0%, rgb(var(--a2) / 0.08), transparent 55%),
+    radial-gradient(820px 560px at 95% 110%, rgb(var(--a3) / 0.06), transparent 60%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(255,255,255,0.03);
+  --grid-line2: rgba(255,255,255,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.08);
+  --card-glow2: rgb(var(--a2) / 0.05);
+
+  /* Pattern cell fills (blackout accent) */
+  --step-neutral-bg: rgba(255,255,255,0.06);
+  --step-strong-bg: rgb(var(--a1) / 0.22);
+  --step-weak-bg:   rgb(var(--a1) / 0.14);
+  --step-rest-bg:   rgba(255,255,255,0.05);
+}
+
+
+/* BLACKOUT MINT */
+:root[data-theme="mono-mint"]{
+  color-scheme: dark;
+  --a1: 120 255 160;
+  --a2: 60 200 255;
+  --a3: 230 255 245;
+
+  --ok: 120 255 160;
+  --warn: 230 255 245;
+  --danger: 255 80 120;
+
+  --bg0: #07080b;
+  --bg1: #0d0f14;
+
+  --panel: rgba(18,20,26,0.78);
+  --panel2: rgba(18,20,26,0.62);
+  --border: rgba(255,255,255,0.08);
+
+  --text: rgba(250,250,252,0.94);
+  --muted: rgba(250,250,252,0.62);
+  --muted2: rgba(250,250,252,0.44);
+
+  --shadow: 0 20px 60px rgba(0,0,0,0.60);
+  --radius: 14px;
+  --radius2: 18px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 50% -10%, rgb(var(--a1) / 0.10), transparent 55%),
+    radial-gradient(820px 520px at 10% 0%, rgb(var(--a2) / 0.08), transparent 55%),
+    radial-gradient(820px 560px at 95% 110%, rgb(var(--a3) / 0.06), transparent 60%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(255,255,255,0.03);
+  --grid-line2: rgba(255,255,255,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.08);
+  --card-glow2: rgb(var(--a2) / 0.05);
+
+  /* Pattern cell fills (blackout accent) */
+  --step-neutral-bg: rgba(255,255,255,0.06);
+  --step-strong-bg: rgb(var(--a1) / 0.22);
+  --step-weak-bg:   rgb(var(--a1) / 0.14);
+  --step-rest-bg:   rgba(255,255,255,0.05);
+}
+
+
+
+
+/* OFFWHITE (irmãos dos Blackout) */
+:root[data-theme="offwhite"]{
+  color-scheme: light;
+  --a1: 40 44 52;
+  --a2: 40 44 52;
+  --a3: 120 124 132;
+
+  --ok: 42 199 140;
+  --warn: 255 183 77;
+  --danger: 255 91 117;
+
+  /* offwhite ≠ branco estourado */
+  --bg0: #eef0f3;
+  --bg1: #f7f8fa;
+
+  --panel: rgba(255,255,255,0.80);
+  --panel2: rgba(255,255,255,0.66);
+  --border: rgba(18,20,26,0.10);
+
+  --text: rgba(14,16,20,0.92);
+  --muted: rgba(14,16,20,0.62);
+  --muted2: rgba(14,16,20,0.44);
+
+  --shadow: 0 18px 55px rgba(12,18,30,0.12);
+  --radius: 18px;
+  --radius2: 26px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 12% 0%, rgb(var(--a1) / 0.10), transparent 55%),
+    radial-gradient(860px 520px at 95% 0%, rgb(var(--a3) / 0.10), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(18,20,26,0.03);
+  --grid-line2: rgba(18,20,26,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.10);
+  --card-glow2: rgb(var(--a3) / 0.08);
+
+  /* Pattern cell fills (offwhite) */
+  --step-neutral-bg: rgba(255,255,255,0.78);
+  --step-strong-bg: linear-gradient(180deg, rgb(var(--a1) / 0.14), rgba(255,255,255,0.78));
+  --step-weak-bg:   linear-gradient(180deg, rgb(var(--a1) / 0.10), rgba(255,255,255,0.78));
+  --step-rest-bg:   rgba(255,255,255,0.62);
+}
+
+:root[data-theme="offwhite-cyan"]{
+  color-scheme: light;
+  --a1: 90 255 235;
+  --a2: 0 180 255;
+  --a3: 200 255 250;
+
+  --ok: 0 180 255;
+  --warn: 255 183 77;
+  --danger: 255 91 117;
+
+  --bg0: #eef3f5;
+  --bg1: #f7fbfc;
+
+  --panel: rgba(255,255,255,0.80);
+  --panel2: rgba(255,255,255,0.66);
+  --border: rgba(18,20,26,0.10);
+
+  --text: rgba(14,16,20,0.92);
+  --muted: rgba(14,16,20,0.62);
+  --muted2: rgba(14,16,20,0.44);
+
+  --shadow: 0 18px 55px rgba(12,18,30,0.12);
+  --radius: 18px;
+  --radius2: 26px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 10% 0%, rgb(var(--a1) / 0.16), transparent 55%),
+    radial-gradient(860px 520px at 95% 0%, rgb(var(--a2) / 0.12), transparent 55%),
+    radial-gradient(900px 560px at 50% 120%, rgb(var(--a3) / 0.10), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(18,20,26,0.03);
+  --grid-line2: rgba(18,20,26,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.12);
+  --card-glow2: rgb(var(--a2) / 0.08);
+
+  --step-neutral-bg: rgba(255,255,255,0.78);
+  --step-strong-bg: linear-gradient(180deg, rgb(var(--a2) / 0.14), rgba(255,255,255,0.78));
+  --step-weak-bg:   linear-gradient(180deg, rgb(var(--a1) / 0.12), rgba(255,255,255,0.78));
+  --step-rest-bg:   rgba(255,255,255,0.62);
+}
+
+:root[data-theme="offwhite-magenta"]{
+  color-scheme: light;
+  --a1: 255 92 196;
+  --a2: 255 120 140;
+  --a3: 255 220 242;
+
+  --ok: 42 199 140;
+  --warn: 255 183 77;
+  --danger: 255 91 117;
+
+  --bg0: #f3eef3;
+  --bg1: #fbf7fb;
+
+  --panel: rgba(255,255,255,0.80);
+  --panel2: rgba(255,255,255,0.66);
+  --border: rgba(18,20,26,0.10);
+
+  --text: rgba(14,16,20,0.92);
+  --muted: rgba(14,16,20,0.62);
+  --muted2: rgba(14,16,20,0.44);
+
+  --shadow: 0 18px 55px rgba(12,18,30,0.12);
+  --radius: 18px;
+  --radius2: 26px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 12% 0%, rgb(var(--a1) / 0.14), transparent 55%),
+    radial-gradient(860px 520px at 95% 0%, rgb(var(--a2) / 0.12), transparent 55%),
+    radial-gradient(900px 560px at 50% 120%, rgb(var(--a3) / 0.10), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(18,20,26,0.03);
+  --grid-line2: rgba(18,20,26,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.10);
+  --card-glow2: rgb(var(--a2) / 0.08);
+
+  --step-neutral-bg: rgba(255,255,255,0.78);
+  --step-strong-bg: linear-gradient(180deg, rgb(var(--a1) / 0.14), rgba(255,255,255,0.78));
+  --step-weak-bg:   linear-gradient(180deg, rgb(var(--a2) / 0.10), rgba(255,255,255,0.78));
+  --step-rest-bg:   rgba(255,255,255,0.62);
+}
+
+:root[data-theme="offwhite-lime"]{
+  color-scheme: light;
+  --a1: 210 255 90;
+  --a2: 120 255 80;
+  --a3: 240 255 210;
+
+  --ok: 120 255 80;
+  --warn: 255 183 77;
+  --danger: 255 91 117;
+
+  --bg0: #f2f5ee;
+  --bg1: #fbfcf7;
+
+  --panel: rgba(255,255,255,0.80);
+  --panel2: rgba(255,255,255,0.66);
+  --border: rgba(18,20,26,0.10);
+
+  --text: rgba(14,16,20,0.92);
+  --muted: rgba(14,16,20,0.62);
+  --muted2: rgba(14,16,20,0.44);
+
+  --shadow: 0 18px 55px rgba(12,18,30,0.12);
+  --radius: 18px;
+  --radius2: 26px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 12% 0%, rgb(var(--a1) / 0.14), transparent 55%),
+    radial-gradient(860px 520px at 95% 0%, rgb(var(--a2) / 0.10), transparent 55%),
+    radial-gradient(900px 560px at 50% 120%, rgb(var(--a3) / 0.10), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(18,20,26,0.03);
+  --grid-line2: rgba(18,20,26,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.10);
+  --card-glow2: rgb(var(--a2) / 0.08);
+
+  --step-neutral-bg: rgba(255,255,255,0.78);
+  --step-strong-bg: linear-gradient(180deg, rgb(var(--a1) / 0.14), rgba(255,255,255,0.78));
+  --step-weak-bg:   linear-gradient(180deg, rgb(var(--a2) / 0.10), rgba(255,255,255,0.78));
+  --step-rest-bg:   rgba(255,255,255,0.62);
+}
+
+:root[data-theme="offwhite-amber"]{
+  color-scheme: light;
+  --a1: 255 179 64;
+  --a2: 255 114 87;
+  --a3: 255 238 206;
+
+  --ok: 42 199 140;
+  --warn: 255 179 64;
+  --danger: 255 91 91;
+
+  --bg0: #f5f1ea;
+  --bg1: #fcfaf6;
+
+  --panel: rgba(255,255,255,0.80);
+  --panel2: rgba(255,255,255,0.66);
+  --border: rgba(18,20,26,0.10);
+
+  --text: rgba(14,16,20,0.92);
+  --muted: rgba(14,16,20,0.62);
+  --muted2: rgba(14,16,20,0.44);
+
+  --shadow: 0 18px 55px rgba(12,18,30,0.12);
+  --radius: 18px;
+  --radius2: 26px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 12% 0%, rgb(var(--a1) / 0.14), transparent 55%),
+    radial-gradient(860px 520px at 95% 0%, rgb(var(--a2) / 0.12), transparent 55%),
+    radial-gradient(900px 560px at 50% 120%, rgb(var(--a3) / 0.10), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(18,20,26,0.03);
+  --grid-line2: rgba(18,20,26,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.10);
+  --card-glow2: rgb(var(--a2) / 0.08);
+
+  --step-neutral-bg: rgba(255,255,255,0.78);
+  --step-strong-bg: linear-gradient(180deg, rgb(var(--a1) / 0.14), rgba(255,255,255,0.78));
+  --step-weak-bg:   linear-gradient(180deg, rgb(var(--a2) / 0.10), rgba(255,255,255,0.78));
+  --step-rest-bg:   rgba(255,255,255,0.62);
+}
+
+:root[data-theme="offwhite-violet"]{
+  color-scheme: light;
+  --a1: 180 120 255;
+  --a2: 255 120 220;
+  --a3: 240 225 255;
+
+  --ok: 42 199 140;
+  --warn: 255 183 77;
+  --danger: 255 91 117;
+
+  --bg0: #f2eef6;
+  --bg1: #faf7fd;
+
+  --panel: rgba(255,255,255,0.80);
+  --panel2: rgba(255,255,255,0.66);
+  --border: rgba(18,20,26,0.10);
+
+  --text: rgba(14,16,20,0.92);
+  --muted: rgba(14,16,20,0.62);
+  --muted2: rgba(14,16,20,0.44);
+
+  --shadow: 0 18px 55px rgba(12,18,30,0.12);
+  --radius: 18px;
+  --radius2: 26px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 12% 0%, rgb(var(--a1) / 0.14), transparent 55%),
+    radial-gradient(860px 520px at 95% 0%, rgb(var(--a2) / 0.12), transparent 55%),
+    radial-gradient(900px 560px at 50% 120%, rgb(var(--a3) / 0.10), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(18,20,26,0.03);
+  --grid-line2: rgba(18,20,26,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.10);
+  --card-glow2: rgb(var(--a2) / 0.08);
+
+  --step-neutral-bg: rgba(255,255,255,0.78);
+  --step-strong-bg: linear-gradient(180deg, rgb(var(--a2) / 0.14), rgba(255,255,255,0.78));
+  --step-weak-bg:   linear-gradient(180deg, rgb(var(--a1) / 0.12), rgba(255,255,255,0.78));
+  --step-rest-bg:   rgba(255,255,255,0.62);
+}
+
+:root[data-theme="offwhite-sapphire"]{
+  color-scheme: light;
+  --a1: 80 170 255;
+  --a2: 0 100 255;
+  --a3: 200 235 255;
+
+  --ok: 42 199 140;
+  --warn: 255 183 77;
+  --danger: 255 91 117;
+
+  --bg0: #eef2f7;
+  --bg1: #f7fbff;
+
+  --panel: rgba(255,255,255,0.80);
+  --panel2: rgba(255,255,255,0.66);
+  --border: rgba(18,20,26,0.10);
+
+  --text: rgba(14,16,20,0.92);
+  --muted: rgba(14,16,20,0.62);
+  --muted2: rgba(14,16,20,0.44);
+
+  --shadow: 0 18px 55px rgba(12,18,30,0.12);
+  --radius: 18px;
+  --radius2: 26px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 10% 0%, rgb(var(--a1) / 0.16), transparent 55%),
+    radial-gradient(860px 520px at 95% 0%, rgb(var(--a2) / 0.10), transparent 55%),
+    radial-gradient(900px 560px at 50% 120%, rgb(var(--a3) / 0.10), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(18,20,26,0.03);
+  --grid-line2: rgba(18,20,26,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.10);
+  --card-glow2: rgb(var(--a2) / 0.06);
+
+  --step-neutral-bg: rgba(255,255,255,0.78);
+  --step-strong-bg: linear-gradient(180deg, rgb(var(--a2) / 0.12), rgba(255,255,255,0.78));
+  --step-weak-bg:   linear-gradient(180deg, rgb(var(--a1) / 0.12), rgba(255,255,255,0.78));
+  --step-rest-bg:   rgba(255,255,255,0.62);
+}
+
+:root[data-theme="offwhite-crimson"]{
+  color-scheme: light;
+  --a1: 255 70 110;
+  --a2: 255 140 60;
+  --a3: 255 220 220;
+
+  --ok: 42 199 140;
+  --warn: 255 183 77;
+  --danger: 255 91 117;
+
+  --bg0: #f5edf0;
+  --bg1: #fdf7f8;
+
+  --panel: rgba(255,255,255,0.80);
+  --panel2: rgba(255,255,255,0.66);
+  --border: rgba(18,20,26,0.10);
+
+  --text: rgba(14,16,20,0.92);
+  --muted: rgba(14,16,20,0.62);
+  --muted2: rgba(14,16,20,0.44);
+
+  --shadow: 0 18px 55px rgba(12,18,30,0.12);
+  --radius: 18px;
+  --radius2: 26px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 12% 0%, rgb(var(--a1) / 0.12), transparent 55%),
+    radial-gradient(860px 520px at 95% 0%, rgb(var(--a2) / 0.10), transparent 55%),
+    radial-gradient(900px 560px at 50% 120%, rgb(var(--a3) / 0.10), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(18,20,26,0.03);
+  --grid-line2: rgba(18,20,26,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.10);
+  --card-glow2: rgb(var(--a2) / 0.06);
+
+  --step-neutral-bg: rgba(255,255,255,0.78);
+  --step-strong-bg: linear-gradient(180deg, rgb(var(--a1) / 0.12), rgba(255,255,255,0.78));
+  --step-weak-bg:   linear-gradient(180deg, rgb(var(--a2) / 0.10), rgba(255,255,255,0.78));
+  --step-rest-bg:   rgba(255,255,255,0.62);
+}
+
+:root[data-theme="offwhite-mint"]{
+  color-scheme: light;
+  --a1: 120 255 160;
+  --a2: 60 200 255;
+  --a3: 230 255 245;
+
+  --ok: 42 199 140;
+  --warn: 255 183 77;
+  --danger: 255 91 117;
+
+  --bg0: #eef5f2;
+  --bg1: #f7fdfb;
+
+  --panel: rgba(255,255,255,0.80);
+  --panel2: rgba(255,255,255,0.66);
+  --border: rgba(18,20,26,0.10);
+
+  --text: rgba(14,16,20,0.92);
+  --muted: rgba(14,16,20,0.62);
+  --muted2: rgba(14,16,20,0.44);
+
+  --shadow: 0 18px 55px rgba(12,18,30,0.12);
+  --radius: 18px;
+  --radius2: 26px;
+
+  --body-bg:
+    radial-gradient(900px 520px at 10% 0%, rgb(var(--a1) / 0.14), transparent 55%),
+    radial-gradient(860px 520px at 95% 0%, rgb(var(--a2) / 0.10), transparent 55%),
+    radial-gradient(900px 560px at 50% 120%, rgb(var(--a3) / 0.10), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+
+  --grid-line1: rgba(18,20,26,0.03);
+  --grid-line2: rgba(18,20,26,0.02);
+
+  --card-glow1: rgb(var(--a1) / 0.10);
+  --card-glow2: rgb(var(--a2) / 0.06);
+
+  --step-neutral-bg: rgba(255,255,255,0.78);
+  --step-strong-bg: linear-gradient(180deg, rgb(var(--a1) / 0.12), rgba(255,255,255,0.78));
+  --step-weak-bg:   linear-gradient(180deg, rgb(var(--a2) / 0.10), rgba(255,255,255,0.78));
+  --step-rest-bg:   rgba(255,255,255,0.62);
+}
 /* AMBER STUDIO (quente, premium, “sala de estúdio”) */
 :root[data-theme="warm"]{
   --a1: 255 179 64;     /* amber */
@@ -426,6 +1091,24 @@ body{
   color: var(--muted);
   letter-spacing:0.04em;
 }
+
+/* Pill do evento atual (canto superior direito) */
+.status.headerNote{
+  margin-left:auto;
+  max-width: 46ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Cor dinâmica via JS: --status-accent: <color> */
+.status.headerNote.accented{
+  color: var(--status-accent);
+  border-color: color-mix(in srgb, var(--status-accent) 55%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--status-accent) 18%, transparent),
+    0 0 18px color-mix(in srgb, var(--status-accent) 28%, transparent);
+}
 .status.running{
   border-color: rgb(var(--a1) / 0.35);
   color: rgb(var(--a1) / 0.98);
@@ -440,6 +1123,7 @@ body{
 /* ---------- Tempo (hero block) ---------- */
 .tempoCard{
   border-radius: 30px;
+  position: relative;
 }
 .tempoHeader{
   display:flex;
@@ -448,6 +1132,176 @@ body{
   gap:12px;
   padding:16px 18px 10px;
 }
+
+.tempoHeaderLeft,
+.tempoHeaderRight{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.headerNav{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+
+.headerNavCol{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+/* Trilha de atalhos no canto superior direito (descolada das setas; preparada para mais ícones abaixo) */
+.headerRightRail{
+  position: absolute;
+  right: 18px;
+  top: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 8;
+  pointer-events: auto;
+}
+
+/* Atalho do Incremento de BPM (abaixo das setas) */
+.bpmIncQuickBtn{
+  width: 44px;
+  height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  border-radius: 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color: rgba(210,220,230,0.42);
+  transition: transform .08s ease, filter .12s ease, color .12s ease, background .12s ease;
+}
+.bpmIncQuickBtn svg{ width: 26px; height: 26px; }
+.bpmIncQuickBtn:hover{ transform: translateY(-1px); filter: drop-shadow(0 0 12px rgb(var(--a1) / 0.10)); }
+.bpmIncQuickBtn:active{ transform: translateY(0px); }
+.bpmIncQuickBtn.isOn{
+  color: rgb(var(--a1) / 0.95);
+  filter: drop-shadow(0 0 14px rgb(var(--a1) / 0.22));
+}
+
+/* Atalho do MIDI (abaixo do BPM progressivo; acima do Poly) */
+.midiQuickBtn{
+  width: 44px;
+  height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  border-radius: 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color: rgba(210,220,230,0.26); /* MIDI desligado: sem cor */
+  transition: transform .08s ease, filter .12s ease, color .12s ease;
+}
+.midiQuickBtn:hover{ transform: translateY(-1px); filter: drop-shadow(0 0 12px rgb(var(--a1) / 0.10)); }
+.midiQuickBtn:active{ transform: translateY(0px); }
+
+/* MIDI ligado + conectado */
+.midiQuickBtn.isOn{
+  color: rgb(var(--a1) / 0.95);
+  filter: drop-shadow(0 0 14px rgb(var(--a1) / 0.22));
+}
+
+/* MIDI ligado + desconectado */
+.midiQuickBtn.isErr{
+  color: rgba(255,80,80,0.92);
+  filter: drop-shadow(0 0 14px rgba(255,80,80,0.20));
+}
+
+@keyframes midiQuickPing{
+  0%{ filter: drop-shadow(0 0 0px rgba(0,0,0,0)); }
+  35%{ filter: drop-shadow(0 0 18px currentColor); }
+  100%{ filter: drop-shadow(0 0 0px rgba(0,0,0,0)); }
+}
+
+/* MIDI recebeu sinal: glow rápido (como o ponto nas configs MIDI) */
+.midiQuickBtn.ping{
+  animation: midiQuickPing 220ms ease-out 1;
+}
+
+.midiQuickIcon{
+  width: 26px;
+  height: 26px;
+  background-color: currentColor;
+  /* Embedded SVG mask (no external assets). */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20fill%3D%27white%27%20fill-rule%3D%27evenodd%27%20d%3D%27M50%202%20A48%2048%200%201%201%2049.999%202%20Z%20M50%2078%20A20%2020%200%201%200%2050%20118%20A20%2020%200%201%200%2050%2078%20Z%20M50%2010%20A10%2010%200%201%200%2050%2030%20A10%2010%200%201%200%2050%2010%20Z%20M28%2020%20A10%2010%200%201%200%2028%2040%20A10%2010%200%201%200%2028%2020%20Z%20M72%2020%20A10%2010%200%201%200%2072%2040%20A10%2010%200%201%200%2072%2020%20Z%20M18%2046%20A10%2010%200%201%200%2018%2066%20A10%2010%200%201%200%2018%2046%20Z%20M82%2046%20A10%2010%200%201%200%2082%2066%20A10%2010%200%201%200%2082%2046%20Z%27%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20fill%3D%27white%27%20fill-rule%3D%27evenodd%27%20d%3D%27M50%202%20A48%2048%200%201%201%2049.999%202%20Z%20M50%2078%20A20%2020%200%201%200%2050%20118%20A20%2020%200%201%200%2050%2078%20Z%20M50%2010%20A10%2010%200%201%200%2050%2030%20A10%2010%200%201%200%2050%2010%20Z%20M28%2020%20A10%2010%200%201%200%2028%2040%20A10%2010%200%201%200%2028%2020%20Z%20M72%2020%20A10%2010%200%201%200%2072%2040%20A10%2010%200%201%200%2072%2020%20Z%20M18%2046%20A10%2010%200%201%200%2018%2066%20A10%2010%200%201%200%2018%2046%20Z%20M82%2046%20A10%2010%200%201%200%2082%2066%20A10%2010%200%201%200%2082%2046%20Z%27%2F%3E%3C%2Fsvg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+
+/* Atalho da Polirritmia (abaixo do incremento de BPM) */
+.polyQuickBtn{
+  width: 44px;
+  height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  border-radius: 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color: rgba(210,220,230,0.42);
+  transition: transform .08s ease, filter .12s ease, color .12s ease, background .12s ease;
+}
+.polyQuickBtn:hover{ transform: translateY(-1px); filter: drop-shadow(0 0 12px rgb(var(--a1) / 0.10)); }
+.polyQuickBtn:active{ transform: translateY(0px); }
+.polyQuickBtn.isOn{
+  color: rgb(var(--a1) / 0.95);
+  filter: drop-shadow(0 0 14px rgb(var(--a1) / 0.22));
+}
+
+.polyQuickIcon{
+  width: 26px;
+  height: 26px;
+  background-color: currentColor;
+  /* Embedded SVG mask (no external assets). Thicker strokes to match UI weight. */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpolygon%20points%3D%2750%206%2082%2018%2094%2050%2082%2082%2050%2094%2018%2082%206%2050%2018%2018%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%2712%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpolygon%20points%3D%2750%2024%2076%2050%2050%2076%2024%2050%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%2710%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpolygon%20points%3D%2750%206%2082%2018%2094%2050%2082%2082%2050%2094%2018%2082%206%2050%2018%2018%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%2712%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpolygon%20points%3D%2750%2024%2076%2050%2050%2076%2024%2050%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%2710%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+
+.headerIconBtn{
+  width: 40px;
+  height: 38px;
+  border-radius: 13px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.18));
+  color: rgba(245,250,255,0.92);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition: transform .08s ease, border-color .12s ease, background .12s ease, opacity .12s ease;
+}
+.headerIconBtn:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,0.18); }
+.headerIconBtn:active{ transform: translateY(0px); }
+.headerIconBtn:disabled{ opacity: 0.45; cursor: not-allowed; transform:none; }
+.headerIconBtn svg{ width: 18px; height: 18px; fill: none; stroke: currentColor; }
 
 .tempoCenter{
   padding: 2px 18px 14px;
@@ -617,6 +1471,33 @@ body{
   flex-direction:column;
   gap:12px;
 }
+
+/* Garante que elementos com atributo hidden realmente não apareçam
+   (evita casos em que algum display autoral possa sobrescrever o UA stylesheet) */
+[hidden]{
+  display: none !important;
+}
+
+/* Botão INICIAR dividido (mesmo tamanho do botão principal) */
+.startSplit{
+  width: 100%;
+  display:flex;
+  align-items:stretch;
+  gap:0;
+  border-radius: 18px;
+  overflow:hidden;
+}
+.startSplit .btn{
+  width: 50%;
+  border-radius: 0;
+  margin:0;
+}
+.startSplit .splitLeft{
+  border-right: 1px solid rgba(255,255,255,0.10);
+}
+.startSplit .splitRight{
+  text-transform: uppercase;
+}
 .rowBtns{
   display:grid;
   grid-template-columns: 1fr;
@@ -667,6 +1548,18 @@ body{
   box-shadow: 0 0 0 3px rgb(var(--a2) / 0.12), 0 0 26px rgb(var(--a2) / 0.16);
 }
 
+
+.btn.danger{
+  padding: 18px 16px;
+  border-color: rgb(var(--danger) / 0.35);
+  background: linear-gradient(90deg, rgb(var(--danger) / 0.16), rgb(var(--danger) / 0.10));
+  box-shadow: 0 0 0 1px rgb(var(--danger) / 0.10), 0 18px 50px rgba(0,0,0,0.40);
+}
+.btn.danger:hover{
+  border-color: rgb(var(--danger) / 0.45);
+  box-shadow: 0 0 0 3px rgb(var(--danger) / 0.12), 0 0 26px rgb(var(--danger) / 0.14);
+}
+
 .btn.soft{
   letter-spacing:0.04em;
   text-transform:none;
@@ -680,6 +1573,18 @@ body{
   color: var(--muted);
   font-size:12px;
   opacity:0.9;
+}
+
+/* Pattern glyph strings (■ □ ‒) in summary lines and modals */
+#patternText,
+#eventPatternText,
+.customMeterPatternText{
+  font-size: var(--glyph-size);
+  font-weight: 950;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 /* ---------- Advanced (details) ---------- */
@@ -769,6 +1674,150 @@ select option{
   color: rgba(14,16,20,0.92);
 }
 
+
+
+/* ---------- Modern select (custom dropdown) ---------- */
+.niceSelectWrap{
+  position: relative;
+  width: 100%;
+}
+.niceSelectNative{
+  display:none !important;
+}
+.niceSelectBtn{
+  width: 100%;
+  height: var(--ns-h, 44px);
+  border-radius: var(--ns-r, 14px);
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,0.18);
+  color: var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+  padding: 0 14px;
+  cursor: pointer;
+  outline:none;
+  user-select:none;
+  text-align:left;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+:root[data-theme="apple"] .niceSelectBtn{
+  background: rgba(255,255,255,0.70);
+  box-shadow: inset 0 0 0 1px rgba(18,20,26,0.06);
+}
+.niceSelectBtn:hover{
+  border-color: rgb(var(--a1) / 0.35);
+  box-shadow: 0 0 0 3px rgb(var(--a1) / 0.08), inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+.niceSelectBtn:focus-visible{
+  border-color: rgb(var(--a1) / 0.45);
+  box-shadow: 0 0 0 3px rgb(var(--a1) / 0.14);
+}
+.niceSelectBtn[disabled]{
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.niceSelectLabel{
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  overflow:hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.niceSelectCaret{
+  width: 10px;
+  height: 10px;
+  margin-left: 8px;
+  opacity: 0.75;
+  transform: translateY(-1px) rotate(45deg);
+  border-right: 2px solid rgba(245,250,255,0.72);
+  border-bottom: 2px solid rgba(245,250,255,0.72);
+}
+:root[data-theme="apple"] .niceSelectCaret{
+  border-right-color: rgba(14,16,20,0.62);
+  border-bottom-color: rgba(14,16,20,0.62);
+}
+
+.niceSelectMenu{
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--ns-h, 44px) + 10px);
+  z-index: 4000;
+  display: none;
+  max-height: 320px;
+  overflow: auto;
+  padding: 6px;
+  border-radius: calc(var(--radius) + 2px);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+/* When the dropdown is portaled to <body>, we position it via JS (fixed).
+   Override the absolute positioning constraints so it doesn't stretch to the right edge. */
+.niceSelectMenu.ns-portal{
+  right: auto;
+  bottom: auto;
+}
+.niceSelectWrap.ns-up .niceSelectMenu{
+  top: auto;
+  bottom: calc(var(--ns-h, 44px) + 10px);
+}
+.niceSelectWrap.ns-open .niceSelectMenu{
+  display:block;
+}
+.niceSelectWrap.ns-open .niceSelectBtn{
+  border-color: rgb(var(--a1) / 0.45);
+  box-shadow: 0 0 0 3px rgb(var(--a1) / 0.12);
+}
+
+.niceSelectItem{
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+.niceSelectItem:hover{
+  background: rgb(var(--a1) / 0.12);
+}
+.niceSelectItem[aria-selected="true"]{
+  background: rgb(var(--a1) / 0.18);
+  box-shadow: inset 0 0 0 1px rgb(var(--a1) / 0.22);
+}
+.niceSelectItem:disabled{
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Scrollbar (menu) */
+.niceSelectMenu::-webkit-scrollbar{ width: 10px; }
+.niceSelectMenu::-webkit-scrollbar-track{ background: transparent; }
+.niceSelectMenu::-webkit-scrollbar-thumb{
+  background: rgba(255,255,255,0.18);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+:root[data-theme="apple"] .niceSelectMenu::-webkit-scrollbar-thumb{
+  background: rgba(14,16,20,0.16);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+/* ---------- /Modern select ---------- */
+
+
 /* ---------- Pomodoro block ---------- */
 .pomodoroBlock{
   margin: 14px 16px 2px;
@@ -776,6 +1825,154 @@ select option{
   border-radius: 18px;
   border: 1px solid rgba(255,255,255,0.10);
   background: rgba(0,0,0,0.18);
+}
+
+/* ---------- Settings bottom (Som / Transição / Tema) ---------- */
+.settingsBottomGrid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  /* Mantém as bordas inferiores alinhadas entre os blocos (SOM/TRANSIÇÃO/TEMA) */
+  align-items: stretch;
+}
+@media (max-width: 980px){
+  .settingsBottomGrid{ grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px){
+  .settingsBottomGrid{ grid-template-columns: 1fr; }
+}
+
+.settingsBlock{
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.12);
+  /* Preenche a altura da linha do grid para alinhar a borda inferior com o bloco mais alto */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.settingsBlockTitle{
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 950;
+  font-size: 12px;
+  /* Títulos de mini-blocos (Metronomo/Transicao/Tema/Tamanho) seguem a cor principal do tema */
+  color: rgb(var(--a1) / 0.95);
+  text-shadow:
+    0 1px 0 rgba(0,0,0,0.45),
+    0 0 12px rgb(var(--a1) / 0.14);
+  margin-bottom: 12px;
+}
+
+/* Subtítulo dentro do mesmo bloco (ex.: TAMANHO abaixo de TEMA) */
+.settingsBlockTitleSub{
+  margin-top: 16px;
+  margin-bottom: 12px;
+}
+
+.settingsBottomRow{
+  margin-top: 12px;
+  display:flex;
+  align-items:center;
+  gap: 12px;
+}
+
+
+/* --- Fix: em linhas com select + botão (ex.: Transição/Testar), o select não pode ocupar 100% e empurrar o botão para fora --- */
+.settingsBottomRow > .niceSelectWrap{
+  flex: 1 1 0;
+  width: auto;         /* evita 100% + botão */
+  min-width: 0;        /* permite encolher com ellipsis */
+}
+.settingsBottomRow > button{
+  flex: 0 0 auto;
+}
+/* ---------- MIDI CC ---------- */
+.settingsBlock.midiBlock{
+  /* Faz o bloco MIDI ocupar a linha inteira do grid (evita "vazio" à direita) */
+  grid-column: 1 / -1;
+}
+
+.midiLayout{
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.midiPrimary,
+.midiCol{
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 980px){
+  .midiLayout{
+    grid-template-columns: 1fr 1fr;
+  }
+  .midiPrimary{
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px){
+  .midiLayout{
+    grid-template-columns: 1fr;
+  }
+  .midiPrimary{
+    grid-column: auto;
+  }
+}
+
+.midiTopRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom: 0;
+}
+.midiStatus{
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,250,255,0.78);
+}
+.midiStatus.ok{ color: rgb(var(--a1) / 0.95); }
+.midiStatus.err{ color: rgba(255,80,80,0.92); }
+
+.midiCcGrid{
+  margin-top: 10px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 620px){
+  .midiCcGrid{ grid-template-columns: 1fr; }
+}
+.settingsBottomGrid select{
+  flex: 1 1 auto;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.22);
+  color: var(--text);
+  padding: 0 12px;
+  outline: none;
+}
+
+/* selects diretos dentro do bloco (ex.: TEMA / TAMANHO) */
+.settingsBlock > select{
+  width: 100%;
+}
+.settingsBlock > .niceSelectWrap{
+  width: 100%;
+}
+.settingsBottomGrid select:focus{
+  border-color: rgb(var(--a1) / 0.30);
+  box-shadow: 0 0 0 3px rgb(var(--a1) / 0.10);
 }
 
 .togglesRow{
@@ -844,6 +2041,72 @@ select option{
 .switch input:checked + .switchTrack::after{
   transform: translateX(22px);
   box-shadow: 0 0 18px rgb(var(--a2) / 0.22);
+}
+
+
+/* ---------- BPM Increment (Configurações) ---------- */
+.bpmIncRow{
+  display: grid;
+  /* Coluna 3 precisa poder encolher (modo Tempo tem mais controles) */
+  grid-template-columns: minmax(280px, 1.35fr) minmax(150px, 0.2fr) minmax(0, 2fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.bpmIncToggle{ min-width: 0; }
+.bpmIncField{ min-width: 0; }
+
+.bpmIncControls{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.bpmIncEvery{
+  display:flex;
+  align-items:center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Mantém tudo em uma linha sem estourar o card */
+.bpmIncControls .miniLabel{
+  white-space: nowrap;
+}
+
+/* Caixa do select (modo) menor para caber no card */
+.bpmIncField .niceSelectWrap{
+  width: 150px;
+  max-width: 240px;
+}
+
+/* Inputs com larguras seguras para caber no card */
+.bpmIncControls .numInput{
+  width: 88px;
+  text-align: center;
+}
+.bpmIncControls .timeInput{
+  width: 60px;
+  text-align: center;
+}
+
+/* Cola um pouco mais o rótulo "minutos" ao MM:SS no modo Tempo */
+#bpmIncEveryTimeWrap .miniLabel{
+  margin-left: 6px;
+}
+
+/* Quando desligado, esmaece os controles */
+.bpmIncOff .bpmIncField,
+.bpmIncOff .bpmIncControls{
+  opacity: 0.45;
+  filter: grayscale(0.2);
+}
+
+@media (max-width: 1100px){
+  .bpmIncRow{ grid-template-columns: 1fr; }
+  .bpmIncControls{ flex-wrap: wrap; }
 }
 
 .intervalRow{
@@ -973,8 +2236,72 @@ select option{
 .chip.weak{ border-color: rgb(var(--a1) / 0.28); box-shadow: 0 0 0 3px rgb(var(--a1) / 0.06);  background: var(--step-weak-bg);}
 .chip.rest{ border-color: rgba(255,255,255,0.14); opacity:0.9;  background: var(--step-rest-bg);}
 
+/* Beat glyph inside legend chips */
+.chip .glyph{
+  display:inline-block;
+  font-size: 3em; /* 3x the chip label */
+  line-height: 0.9;
+  vertical-align: -0.15em;
+  margin-right: 2px;
+  font-weight: 950;
+}
+
 .actions{ display:flex; gap:10px; }
 .patternWrap{ margin-top: 14px; }
+
+/* ---------- Polirritmia (metrônomo extra) ---------- */
+.polySection{
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.polyTitle{
+  padding: 0 16px 10px;
+  font-weight:950;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  /* Títulos de seção seguem a cor principal do tema (muda dinamicamente) */
+  color: rgb(var(--a1) / 0.95);
+  text-shadow:
+    0 1px 0 rgba(0,0,0,0.45),
+    0 0 14px rgb(var(--a1) / 0.18);
+}
+.polyTopGrid{
+  display:grid;
+  grid-template-columns: 1.35fr 1fr 1.25fr 1.35fr;
+  gap:14px;
+  padding: 0 16px 6px;
+  align-items:end;
+}
+@media (max-width: 920px){
+  .polyTopGrid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 520px){
+  .polyTopGrid{ grid-template-columns: 1fr; }
+}
+.polySoundBlock{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.knob.knobSm{ width: 50px; height: 50px; }
+.polyKnobRow .knobReadout{ min-width: 72px; }
+.polySoundRow select{ width: 100%; }
+.polyPatternWrap{ margin-top: 12px; padding: 0 16px 0; }
+
+/* Quando a polirritmia está DESLIGADA, apenas as configurações (inputs/seletores/padrão)
+   devem “escurecer”. O bloco do toggle (status + chave) permanece normal. */
+.polySection.polyOff .polyTopGrid > :not(.polyToggle){
+  opacity: 0.55;
+  pointer-events: none;
+  filter: saturate(0.9);
+}
+.polySection.polyOff .polyPatternWrap{
+  opacity: 0.55;
+  pointer-events: none;
+  filter: saturate(0.9);
+}
+
 .patternGrid{
   display:grid;
   grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
@@ -994,6 +2321,11 @@ select option{
   background: var(--step-neutral-bg);
   color: rgba(245,250,255,0.92);
   font-weight:950;
+  font-size: var(--glyph-size);
+  line-height: 1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   cursor:pointer;
   transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
 }
@@ -1191,6 +2523,123 @@ center{ display:block; }
   background: rgba(255,255,255,0.70);
 }
 
+
+
+/* OFFWHITE (todas as variações): vidro claro com offwhite, sem estourar */
+/*
+  Ajuste 2026-02: os primeiros temas offwhite ficaram claros demais ("estourados").
+  Centralizamos os tons base para ficarem mais escuros que branco absoluto,
+  mantendo o acento de cor (a1/a2/a3) de cada irmão.
+*/
+
+:root[data-theme^="offwhite"]{
+  /* base surfaces (mais escuros que branco puro) */
+  --bg0: #e1e4e8;
+  --bg1: #eaedf0;
+
+  /* cards/painéis: offwhite, sem branco 255 */
+  --panel: rgba(244,246,248,0.90);
+  --panel2: rgba(244,246,248,0.76);
+  --border: rgba(18,20,26,0.14);
+
+  /* background com acento mais sutil */
+  --body-bg:
+    radial-gradient(900px 520px at 12% 0%, rgb(var(--a1) / 0.10), transparent 55%),
+    radial-gradient(860px 520px at 95% 0%, rgb(var(--a2) / 0.08), transparent 55%),
+    radial-gradient(900px 560px at 50% 120%, rgb(var(--a3) / 0.06), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+
+  /* grid/scan quase invisíveis no light */
+  --grid-opacity: 0;
+  --scan-opacity: 0;
+  --grid-line1: rgba(18,20,26,0.04);
+  --grid-line2: rgba(18,20,26,0.03);
+
+  /* glows mais discretos */
+  --card-glow1: rgb(var(--a1) / 0.08);
+  --card-glow2: rgb(var(--a2) / 0.05);
+
+  /* Pattern cell fills (offwhite) - substitui brancos por offwhite */
+  --step-neutral-bg: rgba(244,246,248,0.92);
+  --step-strong-bg: linear-gradient(180deg, rgb(var(--a2) / 0.14), rgba(244,246,248,0.92));
+  --step-weak-bg:   linear-gradient(180deg, rgb(var(--a1) / 0.10), rgba(244,246,248,0.92));
+  --step-rest-bg:   rgba(244,246,248,0.74);
+}
+:root[data-theme^="offwhite"] .megaValueInput,
+:root[data-theme^="offwhite"] .field input[type="number"],
+:root[data-theme^="offwhite"] .field select,
+:root[data-theme^="offwhite"] .timeInput,
+:root[data-theme^="offwhite"] .numInput,
+:root[data-theme^="offwhite"] .chipBtn,
+:root[data-theme^="offwhite"] .step{
+  background: rgba(244,246,248,0.92);
+  border-color: rgba(18,20,26,0.12);
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(12,18,30,0.08);
+}
+:root[data-theme^="offwhite"] .card{
+  border-color: rgba(18,20,26,0.10);
+  background: rgba(244,246,248,0.86);
+  backdrop-filter: blur(12px);
+}
+:root[data-theme^="offwhite"] .card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius: var(--radius2);
+  padding: 1px;
+  background: linear-gradient(135deg,
+    rgb(var(--a3) / 0.40),
+    rgb(var(--a2) / 0.26),
+    rgb(var(--a1) / 0.34)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0.22;
+  pointer-events:none;
+}
+:root[data-theme^="offwhite"] .btn{
+  border-color: rgba(18,20,26,0.14);
+  background: rgba(244,246,248,0.88);
+  color: var(--text);
+  box-shadow: 0 10px 28px rgba(12,18,30,0.10);
+}
+:root[data-theme^="offwhite"] .btn.cta{
+  border-color: rgb(var(--a1) / 0.22);
+  background: linear-gradient(90deg, rgb(var(--a1) / 0.16), rgb(var(--a2) / 0.14), rgb(var(--a3) / 0.14));
+}
+:root[data-theme^="offwhite"] .advanced{
+  border-color: rgba(18,20,26,0.10);
+  background: rgba(244,246,248,0.84);
+}
+:root[data-theme^="offwhite"] .advanced > summary{
+  color: rgba(14,16,20,0.86);
+  background: linear-gradient(90deg, rgb(var(--a1) / 0.10), rgb(var(--a2) / 0.08), rgb(var(--a3) / 0.08));
+  border-bottom-color: rgba(18,20,26,0.08);
+}
+:root[data-theme^="offwhite"] .settingsDivider{ background: rgba(18,20,26,0.08); }
+:root[data-theme^="offwhite"] .sep{ color: rgba(18,20,26,0.30); }
+:root[data-theme^="offwhite"] .pomodoroBlock{
+  border-color: rgba(18,20,26,0.10);
+  background: rgba(244,246,248,0.84);
+}
+:root[data-theme^="offwhite"] .headerIconBtn{
+  border-color: rgba(18,20,26,0.12);
+  background: linear-gradient(180deg, rgba(244,246,248,0.92), rgba(244,246,248,0.74));
+  color: rgba(14,16,20,0.86);
+}
+:root[data-theme^="offwhite"] .headerIconBtn:hover{ border-color: rgba(18,20,26,0.20); }
+
+/* Ajuste do select moderno (custom) para fundo claro */
+:root[data-theme^="offwhite"] .niceSelectBtn{
+  background: rgba(244,246,248,0.88);
+  box-shadow: inset 0 0 0 1px rgba(18,20,26,0.06);
+}
+:root[data-theme^="offwhite"] select option{
+  background: var(--bg1);
+  color: rgba(14,16,20,0.92);
+}
 /* BLACKOUT (todas as variações): linhas finas, pouco brilho, CTA “switch” */
 :root[data-theme^="mono"] .fxGrid,
 :root[data-theme^="mono"] .fxScanlines{ display:none; }
@@ -1279,4 +2728,1307 @@ center{ display:block; }
   flex: 0 0 auto;
   padding-left: 14px;
   padding-right: 14px;
+}
+
+
+
+/* =========================================================
+   Treino personalizado (menu colapsável à direita)
+   ========================================================= */
+.trainToggle{display:none}
+.trainToggle:hover{
+  transform: translateY(-50%) translateX(-2px);
+  border-color: rgb(var(--a2) / 0.34);
+  box-shadow: 0 0 0 3px rgb(var(--a2) / 0.10), 0 18px 70px rgba(0,0,0,0.42);
+}
+.trainToggle:active{ transform: translateY(-50%) translateX(0px); }
+
+
+.trainPanelInline{
+  width: 100%;
+  margin: 12px 0 10px;
+  border-radius: 26px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.42);
+  overflow: hidden;
+
+  /* colapsável no corpo */
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: max-height .22s ease, opacity .22s ease, transform .22s ease;
+}
+
+.trainPanelInline.open{
+  max-height: 99999px; /* cresce com a quantidade de eventos (sem rolagem interna) */ /* suficiente para editor + histórico */
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.trainHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background:
+    radial-gradient(520px 220px at 12% 0%, rgb(var(--a1) / 0.16), transparent 60%),
+    radial-gradient(520px 220px at 88% 10%, rgb(var(--a2) / 0.14), transparent 60%),
+    rgba(0,0,0,0.12);
+}
+.trainTitle{
+  font-weight: 950;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: rgba(245,250,255,0.92);
+}
+.trainHeaderActions{ display:flex; gap:10px; align-items:center; }
+.trainBtn{ padding: 12px 14px; border-radius: 16px; }
+.trainBtn.danger{
+  border-color: rgb(var(--danger) / 0.34);
+  background: linear-gradient(180deg, rgb(var(--danger) / 0.18), rgba(0,0,0,0.18));
+}
+.trainBtn.danger:hover{ box-shadow: 0 0 0 3px rgb(var(--danger) / 0.14); }
+
+.trainBody{
+  padding: 14px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  overflow: visible; /* deixa o card crescer; apenas rolagem geral do app */
+}
+
+.trainRow{
+  display:flex;
+  gap:10px;
+  align-items:flex-end;
+}
+.trainRowTop{ justify-content:space-between; }
+.trainStatusGhost{ display:none; }
+
+.trainField{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.trainField > span{
+  font-size:11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color: var(--muted2);
+  font-weight: 900;
+}
+.trainField select{
+  width:100%;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.18);
+  color: rgba(245,250,255,0.92);
+  outline: none;
+}
+
+.trainStatusCard{
+  border:1px solid rgba(255,255,255,0.10);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.16), rgba(0,0,0,0.08));
+  border-radius: 22px;
+  padding: 14px;
+}
+.trainNowLabel{
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.trainNowMeta{
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.trainRunRow{ display:flex; gap:10px; margin-top: 12px; }
+
+.trainEventsCard{
+  border:1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.10);
+  border-radius: 22px;
+  overflow:hidden;
+}
+.trainEventsHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 12px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.10);
+}
+.trainEventsTitle{
+  font-weight: 950;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.trainEventsActions{ display:flex; gap:8px; }
+.trainEventsTable{ padding: 8px; display:flex; flex-direction:column; gap:10px;  position: relative; }
+.trainEventsFooter{
+  display:flex;
+  justify-content:flex-end;
+  padding: 6px 12px 12px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.06);
+}
+.trainEventsSummary{
+  color: var(--muted);
+  font-size: 12px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+
+.trainEventRow{
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+  background: rgba(0,0,0,0.14);
+  overflow:hidden;
+  position: relative;
+  --eventColor: #00E5FF;
+}
+
+.trainEventRow::before{
+  content:'';
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:3px;
+  background: var(--eventColor);
+pointer-events:none;
+}
+
+
+.trainEventRow::after{
+  content:'';
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:3px;
+  background: var(--eventColor);
+  pointer-events:none;
+}
+
+
+/* Evento em execução: destaque bem visível */
+.trainEventRow.is-active{
+  box-shadow: 0 0 0 2px var(--eventColor), 0 0 22px var(--eventColor);
+  animation: trainActiveGlow 1.2s ease-in-out infinite;
+}
+
+.trainEventRow.is-active::before,
+.trainEventRow.is-active::after{
+  height:4px;
+  box-shadow: 0 0 14px var(--eventColor);
+}
+
+.trainEventRow.is-active.is-paused{
+  animation:none;
+  box-shadow: 0 0 0 2px var(--eventColor), 0 0 14px var(--eventColor);
+}
+
+.trainEventRow.is-active .trainEventHeader::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  /* Por padrão, pseudo-elemento fica atrás do conteúdo.
+     Nos eventos tipo metrônomo (vários campos), isso faz o sheen parecer "cortado".
+     Trazemos o sheen para cima mantendo interações intactas. */
+  z-index: 2;
+  opacity:0.26;
+  mix-blend-mode: screen;
+  background: rgba(255,255,255,0.06);
+  transform: translateX(-70%);
+  animation: trainSheen 1.6s linear infinite;
+}
+
+@supports (background: color-mix(in srgb, red 10%, transparent)){
+  .trainEventRow.is-active .trainEventHeader::before{
+    background: linear-gradient(90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--eventColor) 30%, transparent) 50%,
+      transparent 100%);
+  }
+}
+
+.trainEventRow.is-active.is-paused .trainEventHeader::before{
+  animation:none;
+  opacity:0.12;
+  transform:none;
+}
+
+@keyframes trainActiveGlow{
+  0%,100%{ box-shadow: 0 0 0 2px var(--eventColor), 0 0 14px var(--eventColor); }
+  50%{ box-shadow: 0 0 0 2px var(--eventColor), 0 0 30px var(--eventColor); }
+}
+
+@keyframes trainSheen{
+  from{ transform: translateX(-70%); }
+  to{ transform: translateX(70%); }
+}
+
+.trainEventTop{
+  position: relative;
+  display:grid;
+  /* 1 linha: índice + campos + ações (tocar daqui, gráfico, duplicar, editar, excluir) */
+  /* aumenta a coluna de compasso (TS) para acomodar o split do Aquecimento (TS + curva) */
+  /* Reduz o campo de duração ~40% e transfere o espaço para o padrão (mais largo). */
+  grid-template-columns:   24px 1.36fr 0.43fr 0.56fr 0.72fr 1.15fr 40px 40px 40px 40px 40px;
+  gap:8px;
+  padding: 10px 10px;
+  align-items:center;
+}
+
+/* Espaço vazio (invisível) para manter colunas da barra sem "-".
+   Usado nos eventos do tipo Intervalo: mantém o layout, mas sem poluir a UI. */
+.trainEventSpacer{
+  height: 38px;
+  border-radius: 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Deixa os controles abaixo do sheen (sem bloquear clique, porque o sheen tem pointer-events:none) */
+.trainEventTop > *{ position: relative; z-index: 1; }
+
+.trainRowIconBtn{
+  width: 40px;
+  height: 38px;
+  border-radius: 13px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.18));
+  color: rgba(245,250,255,0.92);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition: transform .08s ease, border-color .12s ease, background .12s ease, opacity .12s ease;
+}
+.trainRowIconBtn:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,0.18); }
+.trainRowIconBtn:active{ transform: translateY(0px); }
+.trainRowIconBtn:disabled{ opacity: 0.45; cursor: not-allowed; transform:none; }
+.trainRowIconBtn svg{ width: 17px; height: 17px; fill: currentColor; }
+.trainPlayBtn{ color: rgba(190,255,200,0.92); }
+.trainDeleteBtn{ color: rgba(255,190,190,0.92); }
+
+/* Botão com texto (usado para Duplicar) */
+.trainRowTextBtn{
+  height: 38px;
+  border-radius: 13px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.18));
+  color: rgba(245,250,255,0.92);
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition: transform .08s ease, border-color .12s ease, background .12s ease, opacity .12s ease;
+  white-space: nowrap;
+}
+.trainRowTextBtn:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,0.18); }
+.trainRowTextBtn:active{ transform: translateY(0px); }
+.trainRowTextBtn:disabled{ opacity: 0.45; cursor: not-allowed; transform:none; }
+.trainIdx{
+  font-size: 11px;
+  color: var(--muted2);
+  font-weight: 900;
+  text-align:center;
+}
+
+.trainNameInput,
+.trainDurInput,
+.trainBpmInput,
+.trainTsInput,
+.trainPatternInput{
+  width:100%;
+  height: 38px;
+  border-radius: 13px;
+  border:1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.18);
+  color: rgba(245,250,255,0.92);
+  padding: 0 9px;
+  outline:none;
+
+  /* Event-bar typography: keep all boxes consistent */
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  font-family: inherit;
+  line-height: 1;
+}
+
+/* Barra de eventos: compasso dividido (aquecimento) */
+.trainTsSplit{
+  width:100%;
+  height: 38px;
+  display:flex;
+  gap:8px;
+  min-width: 150px;
+}
+.trainTsPill{
+  height: 38px;
+  border-radius: 13px;
+  border:1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.18);
+  color: rgba(245,250,255,0.92);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 0 9px;
+  min-width: 0;
+
+  /* Match event-bar box typography */
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.trainTsMeter{ flex: 1 1 auto; justify-content:center; min-width: 56px; }
+.trainTsCurve{ flex: 0 0 58px; padding: 0; }
+.trainTsCurve svg{ width: 38px; height: 38px; }
+.trainDurInput{
+  text-align:center;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.trainBpmInput{ text-align:center; font-variant-numeric: tabular-nums; }
+.trainTsInput{ text-align:center; font-variant-numeric: tabular-nums; }
+.trainPatternInput{
+  text-align:center;
+  font-size: var(--glyph-size);
+  line-height: 1;
+  padding: 0 6px;
+  letter-spacing: 0.08em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.trainPatternInput.is-custom{
+  /* "Custom" must match the event-bar typography (not the glyph styling) */
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  font-family: inherit;
+  line-height: 1;
+  padding: 0 9px;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+.trainNameInput{ text-align:left; }
+
+.trainTypePill{
+  height: 40px;
+  border-radius: 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  border:1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.12);
+  color: rgba(245,250,255,0.90);
+}
+.trainTypePill.timer{ border-color: rgb(var(--a3) / 0.28); box-shadow: 0 0 0 3px rgb(var(--a3) / 0.06) inset; }
+.trainTypePill.interval{ border-color: rgb(var(--warn) / 0.32); box-shadow: 0 0 0 3px rgb(var(--warn) / 0.06) inset; }
+
+.trainSwatch{
+  width: 42px;
+  height: 40px;
+  border-radius: 14px;
+  border:1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.10);
+  padding: 0 6px;
+}
+.trainSwatch input[type="color"]{
+  width: 100%;
+  height: 28px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.trainRowActions{ display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap; }
+.trainRowActions .mini{
+  height:40px;
+  padding: 0 10px;
+  border-radius: 14px;
+  border:1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.18);
+  color: rgba(245,250,255,0.92);
+  cursor:pointer;
+  font-weight: 950;
+}
+.trainRowActions .mini:hover{ border-color: rgb(var(--a1) / 0.30); box-shadow: 0 0 0 3px rgb(var(--a1) / 0.08); }
+.trainRowActions .mini.danger:hover{ border-color: rgb(var(--danger) / 0.36); box-shadow: 0 0 0 3px rgb(var(--danger) / 0.10); }
+
+.trainEventRow[data-active="true"]{
+  border-color: rgb(var(--a1) / 0.38);
+  box-shadow: 0 0 0 3px rgb(var(--a1) / 0.12), 0 0 28px rgb(var(--a1) / 0.10);
+}
+.trainEventRow[data-active="true"] .trainTypePill.timer{ border-color: rgb(var(--a2) / 0.42); }
+
+/* --- Tabela editável por evento (histórico) --- */
+.trainTableToggleWrap{
+  display:flex;
+  justify-content:center;
+  padding: 0 10px 6px;
+}
+.trainTableToggleBtn{
+  width: 38px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.18);
+  color: rgba(245,250,255,0.88);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition: transform .10s ease, border-color .12s ease, opacity .12s ease;
+  margin-top: -2px;
+}
+.trainTableToggleBtn:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,0.20); }
+.trainTableToggleBtn:active{ transform: translateY(0px); }
+.trainTableToggleBtn svg{ width: 18px; height: 18px; fill: currentColor; transition: transform .16s ease; }
+.trainEventRow[data-table-open="true"] .trainTableToggleBtn svg{ transform: rotate(180deg); }
+
+.trainEventTableWrap{
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding: 10px;
+  background: rgba(0,0,0,0.10);
+  display:none;
+}
+.trainEventRow[data-table-open="true"] .trainEventTableWrap{ display:block; }
+.trainEventTableInner{ overflow-x:auto; }
+.trainEventTable{
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.trainEventTable td{
+  padding: 4px;
+}
+.trainEventCell{
+  width: 100%;
+  height: 34px;
+  border-radius: 12px;
+  border:1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.18);
+  color: rgba(245,250,255,0.92);
+  padding: 0 8px;
+  outline: none;
+  text-align: center;
+}
+.trainEventCell:focus{ border-color: rgb(var(--a1) / 0.30); box-shadow: 0 0 0 3px rgb(var(--a1) / 0.08); }
+.trainEventCell:disabled{ opacity: 0.55; }
+
+.trainEventCell.filled{ border-color: var(--eventColor); }
+.trainEventCell.filled:focus{ border-color: var(--eventColor); box-shadow: 0 0 0 3px rgba(255,255,255,0.06); }
+
+.trainHistory{
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding: 10px;
+  background: rgba(0,0,0,0.10);
+  display:none;
+}
+.trainEventRow[data-history-open="true"] .trainHistory{ display:block; }
+
+.trainHistoryTitle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom: 8px;
+}
+.trainHistoryTitle span{
+  font-size:11px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color: var(--muted2);
+  font-weight: 900;
+}
+.trainHistTable{
+  width:100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.trainHistTable th,
+.trainHistTable td{
+  padding: 8px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: rgba(245,250,255,0.90);
+}
+.trainHistTable th{ color: var(--muted2); font-weight: 900; letter-spacing:0.08em; text-transform:uppercase; font-size: 10px; }
+.trainDeltaUp{ color: rgb(var(--ok) / 0.92); font-weight: 900; }
+.trainDeltaDown{ color: rgb(var(--danger) / 0.92); font-weight: 900; }
+
+@media (max-width: 820px){
+  .trainEventTop{ grid-template-columns: 22px 1.15fr 0.43fr 0.56fr 0.72fr 1.15fr 38px 38px 38px 38px 38px; }
+  .trainToggle{ right: 10px; }
+}
+
+
+/* Treino: botão no corpo do app (entre Iniciar e Configurações) */
+.trainInlineToggle{
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid rgb(var(--a1) / 0.26);
+  background: linear-gradient(180deg, rgb(var(--a1) / 0.10), rgba(0,0,0,0.14));
+  color: rgba(245,250,255,0.92);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+}
+.trainInlineToggle:hover{
+  transform: translateY(-1px);
+}
+.trainInlineToggle:active{
+  transform: translateY(0);
+}
+
+
+/* Drag & drop editor */
+.trainDragPlaceholder{
+  border: 2px dashed rgba(255,255,255,0.20);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.03);
+}
+
+.trainEventRow[draggable="true"]{
+  cursor: grab;
+}
+.trainEventRow.dragging{
+  opacity: 0.88;
+  cursor: grabbing;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+}
+.trainEventRow.dropTarget{
+  outline: 2px dashed rgb(var(--a1) / 0.55);
+  outline-offset: 6px;
+}
+.trainRowActions .mini.play{
+  font-weight: 900;
+}
+
+/* -------------------------
+   Modal (Treino) — Adicionar evento
+   ------------------------- */
+.modalOverlay{
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 9999;
+  /* evita que o scroll "vaze" para o app atrás */
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.modalCard{
+  width: min(760px, 100%);
+  max-height: 92vh;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  box-shadow: 0 24px 90px rgba(0,0,0,0.55);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  overscroll-behavior: contain;
+}
+
+/* View interna do histórico geral (gráfico) */
+.routineHistChartView{
+  margin-top: 14px;
+}
+
+.routineHistChartTop{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 10px;
+}
+
+.routineHistChartTitle{
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text);
+  opacity: 0.92;
+  text-align: right;
+  flex: 1;
+}
+
+
+/* Mini popup do gráfico (Histórico geral) */
+#routineHistoryModal{
+  position: relative;
+}
+
+.routineHistMiniChart{
+  position: absolute;
+  width: min(420px, 92%);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(10,12,15,0.92);
+  box-shadow: 0 22px 80px rgba(0,0,0,0.6);
+  padding: 10px 10px 12px;
+  z-index: 60;
+}
+
+.routineHistMiniHeader{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.routineHistMiniTitle{
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text);
+  opacity: 0.92;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#routineHistMiniCanvas{
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.04));
+}
+
+.routineHistMiniEmpty{
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.62);
+}
+
+/* Variação menor (usado no renomear rotina) */
+.modalCard.modalSmall{
+  width: min(520px, 100%);
+}
+
+/* Variação larga (usada no gráfico de evolução) */
+.modalCard.modalWide{
+  width: min(1280px, 96vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.historyChartWrap{
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.03));
+  padding: 12px;
+  overflow: hidden;
+}
+
+#eventHistoryCanvas{
+  width: 100%;
+  height: min(560px, 62vh);
+  display: block;
+}
+
+.historyEmpty{
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+}
+
+
+.modalHeader{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel2);
+}
+
+.modalTitle{
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.btn.miniIcon{
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 10px;
+  line-height: 1;
+}
+
+.modalBody{
+  padding: 14px 16px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Modal wide: permite que o gráfico use mais área sem “apertar” o conteúdo */
+.modalCard.modalWide .modalBody{
+  flex: 1;
+  overflow: auto;
+}
+
+.modalGrid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.modalSpan2{ grid-column: span 2; }
+
+.modalGrid .field > span{
+  display:block;
+  font-size: 12px;
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+
+.modalGrid .row{
+  display:flex;
+  align-items:center;
+  gap: 8px;
+}
+
+.modalGrid .row .sep{
+  opacity: 0.7;
+}
+
+.modalGrid input[type="color"]{
+  width: 100%;
+  height: 42px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+}
+
+.modalGrid .note{
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.72;
+}
+
+.modalFooter{
+  display:flex;
+  align-items:center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--panel2);
+}
+
+@media (max-width: 720px){
+  .modalGrid{ grid-template-columns: 1fr; }
+  .modalSpan2{ grid-column: span 1; }
+}
+
+body.modalOpen{ overflow:hidden; }
+
+
+
+/* Treino: menu de contexto */
+.ctxMenu{
+  position: fixed;
+  z-index: 9999;
+  min-width: 180px;
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(0,0,0,0.82);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ctxMenu .ctxItem{
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.20);
+  color: rgba(245,250,255,0.92);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  text-align: left;
+}
+.ctxMenu .ctxItem:hover{
+  border-color: rgb(var(--a1) / 0.30);
+  box-shadow: 0 0 0 3px rgb(var(--a1) / 0.08);
+}
+.ctxMenu .ctxItem:disabled{
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ctxMenu .ctxItem.danger:hover{
+  border-color: rgb(var(--danger) / 0.36);
+  box-shadow: 0 0 0 3px rgb(var(--danger) / 0.10);
+}
+
+
+.trainEventRow .trainSwatch{
+  box-shadow: 0 0 0 1px var(--eventColor) inset;
+}
+
+
+/* ----- Modal: Sequência de compassos (modo variável) ----- */
+.customMetersList{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:10px;
+}
+.customMeterRow{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,0.03);
+  border-radius:14px;
+  padding:10px;
+  position:relative;
+}
+.customMeterRow.dragging{
+  box-shadow:0 20px 60px rgba(0,0,0,0.45);
+  opacity:0.98;
+}
+.customMeterDragPlaceholder{
+  border:1px dashed rgba(255,255,255,0.25);
+  border-radius:14px;
+  margin:0;
+}
+.customMeterTop{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.customMeterHandle{
+  width:34px;
+  height:34px;
+  padding:0;
+  line-height:1;
+  cursor:grab;
+  user-select:none;
+}
+.customMeterTsWrap{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.customMeterTsWrap input{
+  width:64px;
+}
+.customMeterTsWrap .sep{
+  opacity:0.7;
+}
+.customMeterResolution{
+  width:86px;
+}
+.customMeterMeta{
+  flex:1;
+  opacity:0.8;
+  font-size:12px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.customMeterDelete{
+  width:34px;
+  height:34px;
+  padding:0;
+}
+.customMeterPatternBox{
+  margin-top:8px;
+}
+.patternWrapSmall{
+  margin-top:6px;
+}
+.patternGridSmall .patternBtn{
+  min-height:26px;
+  height:26px;
+  font-size:12px;
+  padding:0;
+}
+.wideAddBtn{
+  width:100%;
+  margin-top:10px;
+  justify-content:center;
+}
+
+/* ---------- MIDI (tabela + learn) ---------- */
+.midiCard{
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 980px){
+  .midiCard{ grid-template-columns: 1fr; }
+}
+
+.midiLeft,
+.midiRight{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.midiStatusWrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height: 18px;
+}
+
+.midiActivity{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(0,0,0,0.25);
+  box-shadow: 0 0 0 0 rgba(0,0,0,0);
+}
+
+.midiActivity.on{
+  background: rgb(var(--a1) / 0.9);
+  box-shadow: 0 0 18px rgb(var(--a1) / 0.45);
+}
+
+
+.btn.mini{
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.midiToggles{
+  display:flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.check{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  user-select:none;
+  font-weight: 700;
+  font-size: 13px;
+  color: rgba(245,250,255,0.80);
+}
+
+.check input{
+  width: 18px;
+  height: 18px;
+  accent-color: rgb(var(--a1));
+}
+
+.midiTableWrap{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.18);
+  padding: 10px;
+  overflow: hidden;
+}
+
+.midiTable{
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.midiTable thead th{
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 900;
+  color: rgba(245,250,255,0.68);
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.midiTable tbody td{
+  padding: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  vertical-align: middle;
+}
+
+.midiTable tbody tr:last-child td{
+  border-bottom: none;
+}
+
+.midiTable .midiFn{
+  font-weight: 900;
+  color: rgba(245,250,255,0.85);
+}
+
+.midiTable select,
+.midiTable input{
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.22);
+  color: var(--fg);
+  padding: 0 12px;
+}
+
+.midiTable .midiLearnBtn{
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.midiRow.learning{
+  outline: 1px solid rgb(var(--a1) / 0.55);
+  outline-offset: -1px;
+  background: rgba(0,0,0,0.12);
+}
+
+
+/* ---------- Treino: Histórico geral da rotina (modal) ---------- */
+.routineHistBar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom: 10px;
+}
+.routineHistHint{
+  color: var(--muted);
+  font-size: 12px;
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+
+.routineHistControls{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.routineHistLabel{
+  color: var(--muted);
+  font-size: 11px;
+  opacity: 0.75;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 850;
+}
+.routineHistSelect{
+  height: 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.22);
+  color: rgba(245,250,255,0.86);
+  padding: 0 10px;
+  font-size: 12px;
+  outline: none;
+}
+.routineHistSelect:focus{
+  border-color: rgba(255,255,255,0.22);
+}
+
+
+/* Tight selects inside Histórico geral controls (keep in one line) */
+.routineHistControls{
+  flex-wrap: nowrap;
+}
+.routineHistControls .niceSelectWrap{
+  width: auto;
+  flex: 0 0 auto;
+}
+.routineHistControls .niceSelectBtn{
+  padding: 0 12px;
+  gap: 10px;
+}
+.routineHistControls .nsid-routineHistFilter{
+  width: 600px;
+  max-width: 68vw;
+}
+.routineHistControls .nsid-routineHistSort{
+  width: 150px;
+}
+@media (max-width: 820px){
+  .routineHistControls .nsid-routineHistFilter{ width: 420px; max-width: 82vw; }
+  .routineHistControls .nsid-routineHistSort{ width: 140px; }
+}
+
+.routineHistChartTd{
+  min-width: 56px;
+  text-align: center;
+}
+
+.routineHistTableWrap{
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 16px;
+  background: rgba(0,0,0,0.10);
+  overflow: hidden;
+
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+}
+
+.routineHistTableScroll{
+  max-height: 62vh;
+  overflow: auto; /* vertical + horizontal */
+
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+}
+
+.routineHistTable{
+  width: 100%;
+  min-width: 980px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.routineHistTable th,
+.routineHistTable td{
+  padding: 8px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.routineHistTable thead th{
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: rgba(245,250,255,0.78);
+}
+
+.routineHistTable thead th:first-child{
+  left: 0;
+  z-index: 3;
+}
+
+.routineHistName{
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: rgba(0,0,0,0.40);
+  color: rgba(245,250,255,0.86);
+  font-weight: 800;
+  max-width: 260px;
+  min-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.routineHistCellTd{ min-width: 88px; }
+
+.routineHistTable tr > *:first-child{ border-left: 1px solid rgba(255,255,255,0.08); }
+.routineHistTable tr > *:last-child{ border-right: 1px solid rgba(255,255,255,0.08); }
+.routineHistName{ border-right: 1px solid rgba(255,255,255,0.08); }
+
+/* Cantos arredondados do lado direito (Histórico geral) */
+.routineHistTable thead th:last-child{
+  border-top-right-radius: 16px;
+}
+.routineHistTable tbody tr:last-child td:last-child{
+  border-bottom-right-radius: 16px;
+}
+/* garante clipping bonito dentro do wrapper */
+.routineHistTable thead th:last-child,
+.routineHistTable tbody tr:last-child td:last-child{
+  background-clip: padding-box;
+}
+
+.routineHistTableScroll .trainEventCell{
+  width: 74px;
+}
+
+
+/* Offwhite v2 (mais dark + mais contraste) */
+:root[data-theme^="offwhite"]{
+  /* fundos mais escuros (offwhite, nao branco) */
+  --bg0: #aeb7c3;
+  --bg1: #bcc5d0;
+
+  /* cards e inputs (mais contraste, sem estourar) */
+  --panel: rgba(236,240,245,0.92);
+  --panel2: rgba(222,228,236,0.90);
+  --border: rgba(18,20,26,0.24);
+
+  --shadow: 0 22px 64px rgba(7,10,18,0.22);
+
+  /* tipografia (mais contraste) */
+  --text: rgba(8,10,14,0.98);
+  --muted: rgba(8,10,14,0.82);
+  --muted2: rgba(8,10,14,0.68);
+
+  /* glows mais contidos */
+  --card-glow1: rgb(var(--a1) / 0.18);
+  --card-glow2: rgb(var(--a2, var(--a3)) / 0.16);
+
+  /* pattern cells (sem branco puro) */
+  --step-neutral-bg: rgba(240,243,247,0.96);
+  --step-rest-bg: rgba(220,226,234,0.92);
+  --step-strong-bg: linear-gradient(180deg, rgb(var(--a2, var(--a1)) / 0.24), rgba(240,243,247,0.96));
+  --step-weak-bg:   linear-gradient(180deg, rgb(var(--a1) / 0.20), rgba(240,243,247,0.96));
 }
